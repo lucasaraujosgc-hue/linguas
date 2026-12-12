@@ -1,0 +1,8 @@
+node_modules
+dist
+data
+.git
+.env
+*.log
+pronuncia/__pycache__
+pronuncia/.pytest_cache

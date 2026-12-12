@@ -1,0 +1,84 @@
+{
+  "formato": "linguas.pacote",
+  "versao": 1,
+  "id": "it-exemplo-a2-passato",
+  "idioma": "it",
+  "titulo": "Exemplo: passato prossimo (A2)",
+  "criadoEm": "2026-12-12",
+  "autor": "Claude",
+  "descricao": "Pacote de exemplo para mostrar o formato. Pode importar para testar e remover depois.",
+  "avaliacao": {
+    "resumo": "Exemplo de avaliação: presente bem consolidado e boa compreensão de frases curtas. As consoantes duplas ainda saem simples, e o passado é o próximo passo.",
+    "nivelEstimado": "A2",
+    "pontosFortes": ["Verbo essere e presente regular", "Vocabulário de cumprimentos"],
+    "aMelhorar": ["Consoantes duplas: \"caffè\" e \"vorrei\" saíram como \"cafè\" e \"vorei\"", "Escolha entre avere e essere no passato prossimo"],
+    "proximosPassos": ["Passato prossimo com avere e essere", "Pares mínimos de consoantes duplas (pala/palla, caro/carro)"],
+    "modulos": [
+      { "id": "base-it-a1-primi-passi", "nota": 8, "comentario": "Bom começo. No \"gli\" de \"migliori\", pense no \"lh\" de \"melhor\"." }
+    ]
+  },
+  "modulos": [
+    {
+      "id": "it-a2-exemplo-passato-prossimo",
+      "idioma": "it",
+      "nivel": "A2",
+      "ordem": 1,
+      "titulo": "Passato prossimo",
+      "descricao": "Falar do que aconteceu com avere e essere.",
+      "objetivos": ["Formar o particípio dos verbos regulares", "Escolher entre avere e essere", "Concordar o particípio com essere"],
+      "habilidades": ["gramatica", "pronuncia", "escuta"],
+      "licoes": [
+        {
+          "id": "con-avere",
+          "titulo": "Com o verbo avere",
+          "explicacao": "O passato prossimo é **avere/essere no presente + particípio**: *ho mangiato* (comi).\n- Particípios regulares: *-are → -ato*, *-ere → -uto*, *-ire → -ito*.\n- Irregulares comuns: *fare → fatto*, *vedere → visto*, *prendere → preso*.",
+          "exercicios": [
+            {
+              "id": "vocab",
+              "tipo": "vocabulario",
+              "itens": [
+                { "termo": "ho mangiato", "traducao": "comi" },
+                { "termo": "ho visto", "traducao": "vi" },
+                { "termo": "ho fatto", "traducao": "fiz" },
+                { "termo": "ho preso", "traducao": "peguei", "exemplo": "Ho preso il treno delle otto.", "exemploTraducao": "Peguei o trem das oito." }
+              ]
+            },
+            { "id": "m1", "tipo": "multipla", "enunciado": "Ieri ___ una pizza buonissima.", "opcoes": ["ho mangiato", "sono mangiato", "ho mangiata", "mangiato"], "correta": 0 },
+            { "id": "l1", "tipo": "lacuna", "frase": "Abbiamo ___ un film bellissimo.", "respostas": ["visto", "veduto"], "traducao": "Vimos um filme lindíssimo." },
+            { "id": "o1", "tipo": "ordenar", "resposta": "Ho comprato il pane stamattina", "traducao": "Comprei o pão hoje de manhã." },
+            { "id": "d1", "tipo": "ditado", "texto": "Ieri ho lavorato tutto il giorno.", "traducao": "Ontem trabalhei o dia todo." },
+            { "id": "p1", "tipo": "pronuncia", "texto": "Abbiamo fatto una passeggiata.", "traducao": "Demos um passeio.", "foco": "as duplas de \"abbiamo\", \"fatto\" e \"passeggiata\"" },
+            {
+              "id": "e1",
+              "tipo": "escuta",
+              "ouvir": "Sabato ho pulito la casa e domenica ho letto un libro in giardino.",
+              "pergunta": "O que a pessoa fez no domingo?",
+              "opcoes": ["Leu um livro no jardim", "Limpou a casa", "Trabalhou", "Foi ao cinema"],
+              "correta": 0
+            },
+            { "id": "t1", "tipo": "traducao", "origem": "Eu comi uma maçã.", "sentido": "para-alvo", "respostas": ["Ho mangiato una mela.", "Io ho mangiato una mela."] }
+          ]
+        },
+        {
+          "id": "con-essere",
+          "titulo": "Com o verbo essere",
+          "explicacao": "Verbos de movimento e de mudança de estado usam **essere**: *andare, venire, arrivare, partire, uscire, nascere*. Com essere, o particípio concorda com o sujeito: *Marco è andato*, *Maria è andata*, *siamo andati*.",
+          "exercicios": [
+            { "id": "m1", "tipo": "multipla", "enunciado": "Maria è ___ a Roma per lavoro.", "opcoes": ["andata", "andato", "andati", "andate"], "correta": 0 },
+            { "id": "l1", "tipo": "lacuna", "frase": "Noi siamo ___ tardi alla festa.", "respostas": ["arrivati", "arrivate"] },
+            {
+              "id": "r1",
+              "tipo": "leitura",
+              "texto": "Sabato scorso Luca e Sara sono partiti per Firenze. Sono arrivati a mezzogiorno, hanno visitato il Duomo e la sera sono usciti con alcuni amici. Domenica sono tornati a casa stanchi ma felici.",
+              "perguntas": [
+                { "pergunta": "Para onde Luca e Sara viajaram?", "opcoes": ["Florença", "Roma", "Veneza", "Milão"], "correta": 0 },
+                { "pergunta": "O que fizeram à noite?", "opcoes": ["Saíram com amigos", "Visitaram o Duomo", "Voltaram para casa", "Dormiram cedo"], "correta": 0 }
+              ]
+            },
+            { "id": "w1", "tipo": "escrita", "proposta": "Conte em italiano o que você fez no último fim de semana (4 a 6 frases, usando o passato prossimo).", "minPalavras": 30 }
+          ]
+        }
+      ]
+    }
+  ]
+}
