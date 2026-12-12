@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validar conteúdo (nivelamentos, módulos, exemplos)
+        run: npm run validate
+      - name: Checar tipos
+        run: npm run typecheck
+      - name: Testes
+        run: npm test
+      - name: Build do PWA
+        run: npm run build
+
+  pronuncia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install fastapi httpx python-multipart pytest
+      - name: Testes do serviço de pronúncia (OpenPronounce simulado)
+        run: pytest -q pronuncia

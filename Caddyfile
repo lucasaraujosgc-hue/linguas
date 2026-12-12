@@ -1,0 +1,6 @@
+# O Caddy obtém e renova o certificado HTTPS sozinho.
+# HTTPS é obrigatório para o microfone (gravar a pronúncia) e para instalar o PWA.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}

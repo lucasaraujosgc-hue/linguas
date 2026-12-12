@@ -1,0 +1,95 @@
+{
+  "formato": "linguas.pacote",
+  "versao": 1,
+  "id": "en-exemplo-a2-passado",
+  "idioma": "en",
+  "titulo": "Exemplo: passado simples (A2)",
+  "criadoEm": "2026-12-12",
+  "autor": "Claude",
+  "descricao": "Pacote de exemplo para mostrar o formato. Pode importar para testar e remover depois.",
+  "avaliacao": {
+    "resumo": "Exemplo de avaliação: boa base no presente e no vocabulário do dia a dia. A compreensão auditiva ainda trava em frases rápidas e o passado é o próximo passo natural.",
+    "nivelEstimado": "A2",
+    "pontosFortes": ["Verbo to be e presente simples sem erros", "Boa leitura de textos curtos"],
+    "aMelhorar": ["Terminação -ed: você pronunciou \"walked\" como \"walkêd\"", "O som /θ/ saiu como /t/ em \"think\" e \"Thursday\""],
+    "proximosPassos": ["Passado simples (regulares e irregulares)", "Shadowing diário de 5 minutos com frases no passado"],
+    "modulos": [
+      { "id": "base-en-a1-primeiros-passos", "nota": 8.5, "comentario": "Ótimo nos cumprimentos. Atenção ao \"th\" de \"they\": encoste a língua nos dentes." }
+    ]
+  },
+  "modulos": [
+    {
+      "id": "en-a2-exemplo-passado-simples",
+      "idioma": "en",
+      "nivel": "A2",
+      "ordem": 1,
+      "titulo": "Passado simples",
+      "descricao": "Verbos regulares e irregulares para contar o que aconteceu.",
+      "objetivos": ["Formar o passado dos verbos regulares", "Usar os irregulares mais comuns", "Pronunciar o -ed como /t/, /d/ ou /ɪd/"],
+      "habilidades": ["gramatica", "pronuncia", "escuta"],
+      "licoes": [
+        {
+          "id": "regulares",
+          "titulo": "Verbos regulares (-ed)",
+          "explicacao": "Nos verbos regulares, o passado é o verbo + **-ed**: *work → worked*, *play → played*.\n- Depois de som surdo (p, k, s, sh, ch, f), o -ed soa como **/t/**: *walked*.\n- Depois de som sonoro, soa como **/d/**: *played*.\n- Depois de t ou d, soa como **/ɪd/**: *wanted*, *visited*.",
+          "exercicios": [
+            {
+              "id": "vocab",
+              "tipo": "vocabulario",
+              "itens": [
+                { "termo": "worked", "traducao": "trabalhou" },
+                { "termo": "played", "traducao": "jogou, brincou, tocou" },
+                { "termo": "wanted", "traducao": "quis" },
+                { "termo": "visited", "traducao": "visitou", "exemplo": "We visited Rome last year.", "exemploTraducao": "Visitamos Roma no ano passado." }
+              ]
+            },
+            { "id": "m1", "tipo": "multipla", "enunciado": "Last night I ___ TV for two hours.", "opcoes": ["watched", "watch", "watching", "watchs"], "correta": 0 },
+            { "id": "l1", "tipo": "lacuna", "frase": "Yesterday we ___ (play) football in the park.", "respostas": ["played"], "traducao": "Ontem jogamos futebol no parque." },
+            { "id": "o1", "tipo": "ordenar", "resposta": "She worked late on Friday", "traducao": "Ela trabalhou até tarde na sexta." },
+            { "id": "d1", "tipo": "ditado", "texto": "I visited my parents last weekend.", "traducao": "Visitei meus pais no fim de semana passado." },
+            { "id": "p1", "tipo": "pronuncia", "texto": "I walked to work and watched the news.", "traducao": "Fui a pé para o trabalho e assisti ao noticiário.", "foco": "-ed como /t/ em \"walked\" e \"watched\"" },
+            {
+              "id": "e1",
+              "tipo": "escuta",
+              "ouvir": "On Saturday I cleaned the house, and on Sunday I relaxed at the beach.",
+              "pergunta": "O que a pessoa fez no domingo?",
+              "opcoes": ["Relaxou na praia", "Limpou a casa", "Trabalhou", "Visitou os pais"],
+              "correta": 0
+            },
+            { "id": "t1", "tipo": "traducao", "origem": "Eles moraram em Londres.", "sentido": "para-alvo", "respostas": ["They lived in London."] }
+          ]
+        },
+        {
+          "id": "irregulares",
+          "titulo": "Verbos irregulares comuns",
+          "explicacao": "Alguns verbos muito usados não seguem a regra: *go → went*, *have → had*, *see → saw*, *make → made*, *take → took*. Eles precisam ser decorados (as revisões ajudam).",
+          "exercicios": [
+            {
+              "id": "vocab",
+              "tipo": "vocabulario",
+              "itens": [
+                { "termo": "went", "traducao": "foi (go)" },
+                { "termo": "had", "traducao": "teve, tomou (have)" },
+                { "termo": "saw", "traducao": "viu (see)" },
+                { "termo": "made", "traducao": "fez, preparou (make)" },
+                { "termo": "took", "traducao": "pegou, levou (take)" }
+              ]
+            },
+            { "id": "m1", "tipo": "multipla", "enunciado": "We ___ to the beach last summer.", "opcoes": ["went", "goed", "gone", "go"], "correta": 0 },
+            { "id": "l1", "tipo": "lacuna", "frase": "I ___ a great movie yesterday.", "respostas": ["saw", "watched"], "dica": "Passado de \"see\"." },
+            {
+              "id": "r1",
+              "tipo": "leitura",
+              "texto": "Last Saturday, Paul took the train to Oxford. He saw the old colleges, had lunch in a small café and made a lot of friends. He went home very late, but he was happy.",
+              "perguntas": [
+                { "pergunta": "Como Paul foi a Oxford?", "opcoes": ["De trem", "De carro", "De ônibus", "A pé"], "correta": 0 },
+                { "pergunta": "Onde ele almoçou?", "opcoes": ["Num café pequeno", "Em casa", "Na faculdade", "No trem"], "correta": 0 }
+              ]
+            },
+            { "id": "w1", "tipo": "escrita", "proposta": "Conte em inglês o que você fez no último fim de semana (4 a 6 frases, usando o passado).", "minPalavras": 30 }
+          ]
+        }
+      ]
+    }
+  ]
+}

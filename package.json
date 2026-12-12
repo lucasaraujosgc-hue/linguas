@@ -1,0 +1,36 @@
+{
+  "name": "academia-linguas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Academia de Línguas: trilha pessoal para aprender inglês e italiano, com nivelamento, pronúncia (OpenPronounce), voz do navegador e avaliação por arquivos JSON.",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --no-warnings=ExperimentalWarning --watch server/index.mjs",
+    "build": "vite build",
+    "start": "node --no-warnings=ExperimentalWarning server/index.mjs",
+    "validate": "tsx scripts/validar-conteudo.ts",
+    "schema": "node scripts/gerar-esquema.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --no-warnings=ExperimentalWarning --import tsx --test test/*.test.ts test/*.test.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.0",
+    "vite": "^8.0.0"
+  }
+}

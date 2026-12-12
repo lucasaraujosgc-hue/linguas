@@ -1,0 +1,53 @@
+# Sobe o app + o serviço de pronúncia (OpenPronounce) + Caddy (HTTPS automático).
+#   1) copie .env.example para .env e preencha DOMAIN e APP_PASSWORD
+#   2) docker compose up -d --build
+# Na primeira subida, o serviço de pronúncia baixa os modelos (~1,2 GB no modo leve).
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - DATA_DIR=/data
+      - PRONUNCIA_URL=http://pronuncia:8000
+    volumes:
+      - ./data:/data
+    expose:
+      - "8080"
+    depends_on:
+      - pronuncia
+    # Se você já tem Nginx/Traefik na VPS, apague o serviço "caddy"
+    # e descomente a linha abaixo para publicar a porta 8080:
+    # ports: ["127.0.0.1:8080:8080"]
+
+  pronuncia:
+    build: ./pronuncia
+    restart: unless-stopped
+    environment:
+      - PRONUNCIA_MODO=${PRONUNCIA_MODO:-leve}
+      - PRONUNCIA_IDIOMAS=en,it
+    volumes:
+      - pronuncia_modelos:/models
+    expose:
+      - "8000"
+    # Limite de memória: o modo leve usa cerca de 2 GB; o completo, cerca de 5 GB.
+    mem_limit: ${PRONUNCIA_MEMORIA:-3g}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    env_file: .env
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  pronuncia_modelos:
+  caddy_data:
+  caddy_config:

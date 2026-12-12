@@ -1,0 +1,117 @@
+// Teste de nivelamento de italiano.
+import type { TesteNivelamento } from '../../lib/nivelamento';
+import { escrever, falarFrase, ler, mc, ouvir } from './helpers';
+
+export const NIVELAMENTO_IT: TesteNivelamento = {
+  idioma: 'it',
+  versao: 1,
+  secoes: [
+    {
+      id: 'gramatica',
+      titulo: 'Gramática e vocabulário',
+      descricao: 'Escolha a opção que completa a frase. As perguntas ficam mais difíceis a cada bloco; se não souber, escolha "Não sei".',
+      adaptativa: true,
+      itens: [
+        mc('g-a1-1', 'A1', 'Io ___ italiano.', ['studio', 'studi', 'studia', 'studiamo']),
+        mc('g-a1-2', 'A1', 'Lei ___ Maria.', ['si chiama', 'mi chiamo', 'ti chiami', 'ci chiamiamo']),
+        mc('g-a1-3', 'A1', '___ ragazzi giocano a calcio.', ['I', 'Il', 'Lo', 'Gli']),
+        mc('g-a1-4', 'A1', 'Dove ___ il bagno?', ['è', 'sono', 'ha', 'hanno']),
+        mc('g-a1-5', 'A1', 'Noi ___ una casa grande.', ['abbiamo', 'avete', 'hanno', 'ho']),
+        mc('g-a2-1', 'A2', 'Ieri sera ___ al cinema con gli amici.', ['sono andato', 'ho andato', 'andavo', 'vado']),
+        mc('g-a2-2', 'A2', 'Domani ___ a Roma in treno.', ['andrò', 'sono andato', 'andavo', 'andai']),
+        mc('g-a2-3', 'A2', 'Quando ero piccolo, ___ sempre al parco.', ['giocavo', 'ho giocato', 'gioco', 'giocherò']),
+        mc('g-a2-4', 'A2', 'Questo libro è ___ interessante di quello.', ['più', 'molto', 'tanto', 'così']),
+        mc('g-a2-5', 'A2', 'Ti piacciono gli spaghetti? Sì, ___ piacciono molto.', ['mi', 'ti', 'le', 'gli']),
+        mc('g-b1-1', 'B1', 'Se avessi tempo, ___ un corso di cucina.', ['farei', 'faccio', 'farò', 'ho fatto']),
+        mc('g-b1-2', 'B1', 'Penso che Marco ___ ragione.', ['abbia', 'ha', 'avrà', 'avesse']),
+        mc('g-b1-3', 'B1', 'Hai comprato il pane? Sì, ___ comprato.', ["l'ho", 'lo ho', 'la ho', 'ne ho']),
+        mc('g-b1-4', 'B1', 'Quanti caffè bevi al giorno? ___ bevo tre.', ['Ne', 'Li', 'Ci', 'Lo']),
+        mc('g-b1-5', 'B1', 'Mentre ___ la cena, è suonato il telefono.', ['preparavo', 'ho preparato', 'preparo', 'preparerò']),
+        mc('g-b2-1', 'B2', "Se l'avessi saputo prima, ti ___.", ['avrei aiutato', 'aiuterei', 'avevo aiutato', 'aiutavo']),
+        mc('g-b2-2', 'B2', 'Benché ___ stanco, è uscito con gli amici.', ['fosse', 'era', 'è', 'sarebbe']),
+        mc('g-b2-3', 'B2', 'La lettera ___ spedita ieri dalla segretaria.', ['è stata', 'ha stata', 'è stato', 'ha']),
+        mc('g-b2-4', 'B2', 'Il film era così noioso ___ ci siamo addormentati.', ['che', 'da', 'di', 'per']),
+        mc('g-b2-5', 'B2', 'Ho finito il lavoro, ___ adesso posso riposarmi.', ['quindi', 'però', 'invece', 'benché']),
+        mc('g-c1-1', 'C1', 'Qualora ___ problemi, contattateci subito.', ['sorgessero', 'sorgono', 'sorgeranno', 'sorgerebbero']),
+        mc('g-c1-2', 'C1', 'Non appena ___ la notizia, mi chiamò.', ['ebbe saputo', 'avrà saputo', 'sapesse', 'saprebbe']),
+        mc('g-c1-3', 'C1', 'È il libro più bello che io ___ mai letto.', ['abbia', 'ho', 'avessi', 'avrò']),
+        mc('g-c1-4', 'C1', 'Dopo anni di sforzi, il progetto è finalmente andato ___.', ['in porto', 'a monte', 'in onda', 'a ruba']),
+        mc('g-c1-5', 'C1', 'Gli fu impedito di parlare, ___ avesse molte cose da dire.', ['sebbene', 'poiché', 'dunque', 'affinché']),
+      ],
+    },
+    {
+      id: 'escuta',
+      titulo: 'Compreensão auditiva',
+      descricao: 'Toque em "Ouvir" e responda. Dá para ouvir de novo, inclusive mais devagar. Use fones de ouvido se puder.',
+      adaptativa: true,
+      itens: [
+        ouvir('e-a1-1', 'A1', "Mi chiamo Luca e ho trent'anni.", 'Quantos anos Luca tem?', ['30', '13', '20', '40']),
+        ouvir('e-a1-2', 'A1', 'Il negozio apre alle otto.', 'A que horas a loja abre?', ['Às 8h', 'Às 18h', 'Às 9h', 'Às 11h']),
+        ouvir('e-a1-3', 'A1', 'Ho un gatto e due cani.', 'Quantos animais a pessoa tem?', ['Três', 'Dois', 'Um', 'Quatro']),
+        ouvir('e-a2-1', 'A2', 'Sabato scorso siamo andati al mare con i miei cugini.', 'O que fizeram no sábado passado?', ['Foram à praia com os primos', 'Ficaram em casa', 'Foram à montanha', 'Trabalharam']),
+        ouvir('e-a2-2', 'A2', "Scusi, dov'è la stazione? È in fondo alla strada, a destra.", 'Onde fica a estação?', ['No fim da rua, à direita', 'No fim da rua, à esquerda', 'Atrás da igreja', 'Perto do mercado']),
+        ouvir('e-a2-3', 'A2', "Di solito prendo l'autobus, ma oggi vado a piedi perché fa bel tempo.", 'Como a pessoa vai hoje?', ['A pé', 'De ônibus', 'De carro', 'De trem']),
+        ouvir('e-b1-1', 'B1', 'Volevo chiamarti ieri sera, ma il telefono era scarico.', 'Por que a pessoa não ligou?', ['O celular estava sem bateria', 'Ela esqueceu', 'Ela estava ocupada', 'Não tinha o número']),
+        ouvir('e-b1-2', 'B1', "Il museo è gratuito la prima domenica del mese, quindi c'è sempre molta gente.", 'Quando o museu é gratuito?', ['No primeiro domingo do mês', 'Todos os sábados', 'Às segundas-feiras', 'Nunca']),
+        ouvir('e-b1-3', 'B1', 'Se il treno è in ritardo, perderemo la coincidenza per Milano.', 'O que acontece se o trem atrasar?', ['Perderão a conexão para Milão', 'Chegarão mais cedo', 'Irão de avião', 'Ficarão em Roma']),
+        ouvir('e-b2-1', 'B2', 'Anche se il progetto doveva essere consegnato venerdì, il gruppo ha chiesto una proroga perché mancavano alcuni dati.', 'Por que o grupo pediu mais prazo?', ['Faltavam alguns dados', 'O chefe viajou', 'Perderam o arquivo', 'Estavam doentes']),
+        ouvir('e-b2-2', 'B2', 'Se avessi saputo che il ristorante era così caro, avrei proposto un altro posto.', 'O que a pessoa quer dizer?', ['Teria proposto outro lugar se soubesse do preço', 'Adorou o restaurante', 'Já sabia que era caro', 'Vai voltar ao restaurante']),
+        ouvir('e-b2-3', 'B2', "Le nuove norme entreranno in vigore l'anno prossimo, ma molte aziende si sono già adeguate.", 'Quando as novas normas entram em vigor?', ['No ano que vem', 'Já estão em vigor', 'Daqui a dez anos', 'Nunca']),
+        ouvir('e-c1-1', 'C1', "Lungi dall'essere un ostacolo, il ritardo ci ha permesso di ripensare l'intero progetto.", 'Como a pessoa vê o atraso?', ['Como uma oportunidade', 'Como um desastre', 'Como algo irrelevante', 'Como culpa dela']),
+        ouvir('e-c1-2', 'C1', 'Non è una che le manda a dire: aspettati un giudizio piuttosto franco.', 'O que esperar da opinião dela?', ['Uma opinião direta e franca', 'Uma opinião vaga', 'Só elogios', 'Silêncio']),
+        ouvir('e-c1-3', 'C1', "I risultati, per quanto promettenti, sono tutt'altro che definitivi, e servono ulteriori ricerche.", 'O que se diz sobre os resultados?', ['São promissores, mas longe de definitivos', 'São definitivos', 'São negativos', 'Foram rejeitados']),
+      ],
+    },
+    {
+      id: 'leitura',
+      titulo: 'Leitura',
+      descricao: 'Leia o texto e responda às perguntas.',
+      adaptativa: true,
+      itens: [
+        ler('l-a1', 'A1', "Ciao! Sono Giulia. Abito a Bologna con mia sorella. La mattina vado all'università in bicicletta. La sera cucino la pasta e guardo la TV.", [
+          ['Com quem Giulia mora?', ['Com a irmã', 'Com os pais', 'Sozinha', 'Com uma amiga']],
+          ['Como ela vai à universidade?', ['De bicicleta', 'A pé', 'De ônibus', 'De carro']],
+        ]),
+        ler('l-a2', 'A2', 'Cara Paola, grazie per la tua lettera. Il mese scorso ho cominciato a lavorare in un albergo. Il lavoro è faticoso, ma i colleghi sono simpatici. Nei giorni liberi visito la città. Spero che tu possa venire a trovarmi presto! Un abbraccio, Sara', [
+          ['Onde Sara começou a trabalhar?', ['Num hotel', 'Num hospital', 'Numa escola', 'Num restaurante']],
+          ['O que ela faz nos dias livres?', ['Visita a cidade', 'Trabalha mais', 'Visita Paola', 'Fica em casa']],
+        ]),
+        ler('l-b1', 'B1', 'Molti pensano che lavorare da casa sia sempre più produttivo. Tuttavia, un recente sondaggio ha rilevato che, anche se i dipendenti risparmiano il tempo degli spostamenti, spesso fanno più fatica a separare il lavoro dalla vita privata. Alcuni hanno detto di lavorare più ore di prima.', [
+          ['Qual dificuldade a pesquisa encontrou?', ['Separar o trabalho da vida privada', 'O salário menor', 'A internet lenta', 'Os colegas']],
+          ['O que alguns funcionários disseram?', ['Que trabalham mais horas do que antes', 'Que trabalham menos horas', 'Que foram demitidos', 'Que mudaram de cidade']],
+        ]),
+        ler('l-b2', 'B2', 'La decisione del comune di chiudere il centro storico alle auto è stata inizialmente accolta con forte opposizione dai commercianti, che temevano un calo delle vendite. Due anni dopo, però, il numero di passanti è aumentato e molti di quelli che protestavano ammettono che le strade pedonali hanno attirato più visitatori.', [
+          ['Por que os comerciantes eram contra?', ['Temiam uma queda nas vendas', 'Queriam mais estacionamento', 'Não gostavam de turistas', 'Achavam a obra cara']],
+          ['O que aconteceu dois anos depois?', ['O número de pedestres aumentou', 'As lojas fecharam', 'Os carros voltaram', 'Os protestos aumentaram']],
+        ]),
+        ler('l-c1', 'C1', "I critici sostengono che la struttura dispersiva del romanzo ne indebolisca l'impatto emotivo; eppure è proprio questo andamento divagante a permettere all'autrice di cogliere la trama della vita quotidiana. Ciò che alcuni lettori liquidano come autocompiacimento, altri lo considerano un rifiuto deliberato di imporre soluzioni ordinate a esperienze umane disordinate.", [
+          ['O que o andamento "divagante" permite à autora?', ['Captar a textura da vida cotidiana', 'Criar suspense', 'Simplificar a trama', 'Agradar aos críticos']],
+          ['Como alguns leitores veem a falta de soluções arrumadas?', ['Como uma recusa deliberada', 'Como um erro de edição', 'Como falta de talento', 'Como influência dos críticos']],
+        ]),
+      ],
+    },
+    {
+      id: 'pronuncia',
+      titulo: 'Pronúncia',
+      descricao: 'Ouça a frase, depois grave você lendo em voz alta. O OpenPronounce dá uma nota de 0 a 100 (uma boa leitura de aprendiz fica perto de 80).',
+      adaptativa: false,
+      itens: [
+        falarFrase('p-a1', 'A1', 'Buongiorno, vorrei un caffè, per favore.', 'Bom dia, eu gostaria de um café, por favor.', 'o "rr" de "vorrei" e o "ff" de "caffè"'),
+        falarFrase('p-a2', 'A2', 'Ieri siamo andati al mercato con mia sorella.', 'Ontem fomos ao mercado com a minha irmã.', 'vogais limpas, sem nasalizar o "on" de "con"'),
+        falarFrase('p-b1', 'B1', 'Gli gnocchi della nonna sono davvero buonissimi.', 'O nhoque da vovó é realmente delicioso.', '"gli", "gn" e as consoantes duplas'),
+        falarFrase('p-b2', 'B2', 'Ho sognato che viaggiavo in treno verso la Sicilia.', 'Sonhei que viajava de trem para a Sicília.', '"gn" de "sognato" e "ggi" de "viaggiavo"'),
+        falarFrase('p-c1', 'C1', "Quell'affascinante architettura cinquecentesca ci lasciò letteralmente senza parole.", 'Aquela arquitetura fascinante do século XVI nos deixou literalmente sem palavras.', 'duplas ("ll", "ff", "tt") e "sc" de "affascinante"'),
+      ],
+    },
+    {
+      id: 'escrita',
+      titulo: 'Escrita',
+      descricao: 'Escreva em italiano, sem tradutor. Não há nota automática: o texto vai na exportação para ser corrigido na avaliação.',
+      adaptativa: false,
+      itens: [
+        escrever('w-1', 'A1', 'Presentati! Escreva de 3 a 5 frases em italiano: seu nome, onde mora, o que faz e do que gosta.', 20),
+        escrever('w-2', 'B1', "Racconta un viaggio o un'esperienza importante: escreva de 60 a 100 palavras em italiano e conte o que aprendeu.", 60),
+      ],
+    },
+  ],
+};

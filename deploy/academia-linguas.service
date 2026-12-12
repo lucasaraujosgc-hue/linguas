@@ -1,0 +1,26 @@
+# Serviço systemd para rodar o app sem Docker.
+#   sudo cp deploy/academia-linguas.service /etc/systemd/system/
+#   (ajuste User, WorkingDirectory e PRONUNCIA_URL abaixo)
+#   sudo systemctl daemon-reload && sudo systemctl enable --now academia-linguas
+# O serviço de pronúncia continua num contêiner (veja o README).
+[Unit]
+Description=Academia de Línguas (PWA)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=linguas
+WorkingDirectory=/opt/linguas
+EnvironmentFile=/opt/linguas/.env
+Environment=NODE_ENV=production
+Environment=PORT=8080
+Environment=HOST=127.0.0.1
+Environment=DATA_DIR=/opt/linguas/data
+Environment=PRONUNCIA_URL=http://127.0.0.1:8000
+ExecStart=/usr/bin/env node --no-warnings=ExperimentalWarning server/index.mjs
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

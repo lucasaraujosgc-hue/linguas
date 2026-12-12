@@ -1,0 +1,117 @@
+// Teste de nivelamento de inglês.
+import type { TesteNivelamento } from '../../lib/nivelamento';
+import { escrever, falarFrase, ler, mc, ouvir } from './helpers';
+
+export const NIVELAMENTO_EN: TesteNivelamento = {
+  idioma: 'en',
+  versao: 1,
+  secoes: [
+    {
+      id: 'gramatica',
+      titulo: 'Gramática e vocabulário',
+      descricao: 'Escolha a opção que completa a frase. As perguntas ficam mais difíceis a cada bloco; se não souber, escolha "Não sei".',
+      adaptativa: true,
+      itens: [
+        mc('g-a1-1', 'A1', 'She ___ a teacher.', ['is', 'are', 'am', 'be']),
+        mc('g-a1-2', 'A1', 'I ___ coffee every morning.', ['drink', 'drinks', 'drinking', 'am drink']),
+        mc('g-a1-3', 'A1', 'There ___ two books on the table.', ['are', 'is', 'be', 'am']),
+        mc('g-a1-4', 'A1', '___ you like pizza?', ['Do', 'Does', 'Are', 'Is']),
+        mc('g-a1-5', 'A1', 'O contrário de "hot" é:', ['cold', 'warm', 'big', 'tall']),
+        mc('g-a2-1', 'A2', 'Yesterday I ___ to the cinema.', ['went', 'go', 'gone', 'going']),
+        mc('g-a2-2', 'A2', 'This book is ___ than that one.', ['more interesting', 'interestinger', 'most interesting', 'the more interesting']),
+        mc('g-a2-3', 'A2', "I'm ___ my homework right now.", ['doing', 'do', 'did', 'does']),
+        mc('g-a2-4', 'A2', 'He ___ never been to Japan.', ['has', 'have', 'is', 'did']),
+        mc('g-a2-5', 'A2', 'We ___ go to the beach if it is sunny tomorrow.', ['will', 'would', 'are', 'did']),
+        mc('g-b1-1', 'B1', 'If I ___ more time, I would learn to play the guitar.', ['had', 'have', 'will have', 'would have']),
+        mc('g-b1-2', 'B1', 'The bridge ___ in 1932.', ['was built', 'built', 'has built', 'is building']),
+        mc('g-b1-3', 'B1', "I've lived here ___ 2015.", ['since', 'for', 'from', 'during']),
+        mc('g-b1-4', 'B1', 'She asked me ___ I could help her.', ['if', 'that', 'what', 'which']),
+        mc('g-b1-5', 'B1', "I'm not used to ___ up so early.", ['getting', 'get', 'got', 'have got']),
+        mc('g-b2-1', 'B2', 'By the time we arrived, the film ___.', ['had already started', 'already starts', 'has already started', 'was already start']),
+        mc('g-b2-2', 'B2', 'I wish I ___ to the party last night.', ['had gone', 'went', 'would go', 'have gone']),
+        mc('g-b2-3', 'B2', 'He denied ___ the window.', ['breaking', 'to break', 'break', 'that broke']),
+        mc('g-b2-4', 'B2', 'The meeting has been ___ until next week.', ['put off', 'put out', 'put up', 'put away']),
+        mc('g-b2-5', 'B2', "You ___ have told me earlier! Now it's too late.", ['should', 'must', 'can', 'will']),
+        mc('g-c1-1', 'C1', 'Hardly ___ the room when the phone rang.', ['had she entered', 'she had entered', 'she entered', 'was she entering']),
+        mc('g-c1-2', 'C1', 'The new policy is likely to ___ widespread criticism.', ['draw', 'pull', 'take', 'bring out']),
+        mc('g-c1-3', 'C1', '___ the bad weather, the event went ahead as planned.', ['Notwithstanding', 'Although', 'Despite of', 'However']),
+        mc('g-c1-4', 'C1', 'Had I known about the traffic, I ___ earlier.', ['would have left', 'would leave', 'had left', 'will have left']),
+        mc('g-c1-5', 'C1', 'Her explanation was so ___ that nobody could follow it.', ['convoluted', 'concise', 'lucid', 'straightforward']),
+      ],
+    },
+    {
+      id: 'escuta',
+      titulo: 'Compreensão auditiva',
+      descricao: 'Toque em "Ouvir" e responda. Dá para ouvir de novo, inclusive mais devagar. Use fones de ouvido se puder.',
+      adaptativa: true,
+      itens: [
+        ouvir('e-a1-1', 'A1', 'My name is Anna and I am twenty-five years old.', 'Quantos anos a Anna tem?', ['25', '20', '35', '15']),
+        ouvir('e-a1-2', 'A1', 'The bank opens at nine o’clock.', 'A que horas o banco abre?', ['Às 9h', 'Às 5h', 'Às 10h', 'Às 19h']),
+        ouvir('e-a1-3', 'A1', 'I have a brother and two sisters.', 'Quantos irmãos e irmãs a pessoa tem no total?', ['Três', 'Dois', 'Um', 'Quatro']),
+        ouvir('e-a2-1', 'A2', 'Last weekend we visited my grandparents in the countryside.', 'O que eles fizeram no fim de semana?', ['Visitaram os avós no interior', 'Foram à praia', 'Ficaram em casa', 'Viajaram para o exterior']),
+        ouvir('e-a2-2', 'A2', 'Excuse me, how do I get to the train station? It is just around the corner, next to the pharmacy.', 'Onde fica a estação?', ['Ao lado da farmácia', 'Em frente ao banco', 'Longe dali', 'Atrás da escola']),
+        ouvir('e-a2-3', 'A2', "I usually take the bus to work, but today I'm walking because it's a nice day.", 'Como a pessoa vai ao trabalho hoje?', ['A pé', 'De ônibus', 'De carro', 'De bicicleta']),
+        ouvir('e-b1-1', 'B1', 'I was going to call you last night, but my phone ran out of battery.', 'Por que a pessoa não ligou?', ['A bateria do celular acabou', 'Ela esqueceu', 'Ela estava ocupada', 'O número estava errado']),
+        ouvir('e-b1-2', 'B1', 'The museum is free on the first Sunday of every month, so it tends to get crowded.', 'Quando o museu é gratuito?', ['No primeiro domingo de cada mês', 'Todos os domingos', 'Às segundas-feiras', 'No último sábado do mês']),
+        ouvir('e-b1-3', 'B1', "If the flight is delayed again, we'll have to spend the night at the airport.", 'O que vai acontecer se o voo atrasar de novo?', ['Vão passar a noite no aeroporto', 'Vão pegar um trem', 'Vão cancelar a viagem', 'Vão voltar para casa']),
+        ouvir('e-b2-1', 'B2', "Although the report was supposed to be finished by Friday, the team asked for an extension because some of the data hadn't arrived.", 'Por que a equipe pediu mais prazo?', ['Alguns dados não tinham chegado', 'O chefe estava de férias', 'O relatório foi perdido', 'A equipe estava doente']),
+        ouvir('e-b2-2', 'B2', 'Had I known the restaurant was so expensive, I would have suggested somewhere else.', 'O que a pessoa quer dizer?', ['Teria sugerido outro lugar se soubesse do preço', 'Adorou o restaurante', 'Já sabia que era caro', 'Vai voltar ao restaurante']),
+        ouvir('e-b2-3', 'B2', 'The new regulations are expected to come into force next year, although several companies have already started to comply.', 'Quando as novas regras entram em vigor?', ['No ano que vem', 'Já estão em vigor', 'Daqui a dez anos', 'Nunca']),
+        ouvir('e-c1-1', 'C1', 'Far from being a setback, the delay gave us the opportunity to rethink the entire project.', 'Como a pessoa vê o atraso?', ['Como uma oportunidade', 'Como um desastre', 'Como algo irrelevante', 'Como culpa dela']),
+        ouvir('e-c1-2', 'C1', "She's not one to mince her words, so expect some pretty blunt feedback.", 'O que se espera da opinião dela?', ['Que seja direta e franca', 'Que seja vaga', 'Que seja só elogios', 'Que demore a chegar']),
+        ouvir('e-c1-3', 'C1', 'The findings, while promising, are by no means conclusive, and further research is warranted.', 'O que se diz sobre os resultados?', ['São promissores, mas não conclusivos', 'São definitivos', 'São negativos', 'Foram rejeitados']),
+      ],
+    },
+    {
+      id: 'leitura',
+      titulo: 'Leitura',
+      descricao: 'Leia o texto e responda às perguntas.',
+      adaptativa: true,
+      itens: [
+        ler('l-a1', 'A1', "Hi! I'm Tom. I live in a small house with my dog, Max. Every morning, I walk with Max in the park. Then I go to work by bike.", [
+          ['Com quem Tom mora?', ['Com o cachorro dele', 'Com os pais', 'Sozinho', 'Com um amigo']],
+          ['Como Tom vai ao trabalho?', ['De bicicleta', 'A pé', 'De ônibus', 'De carro']],
+        ]),
+        ler('l-a2', 'A2', 'Dear Sarah, thank you for your letter. Last month I started a new job at a hotel. The work is hard, but my colleagues are friendly. On my days off, I explore the city. I hope you can visit me soon! Love, Emma', [
+          ['Onde Emma começou a trabalhar?', ['Num hotel', 'Num hospital', 'Numa escola', 'Num restaurante']],
+          ['O que Emma faz nos dias de folga?', ['Explora a cidade', 'Trabalha mais', 'Visita Sarah', 'Fica em casa']],
+        ]),
+        ler('l-b1', 'B1', 'Many people believe that working from home is always more productive. However, a recent survey found that while employees save time on commuting, they often find it harder to separate work from their personal lives. Some said they ended up working longer hours than before.', [
+          ['Qual desvantagem a pesquisa encontrou?', ['Fica mais difícil separar trabalho e vida pessoal', 'O salário diminui', 'A internet é ruim', 'Os colegas reclamam']],
+          ['O que alguns funcionários relataram?', ['Trabalham mais horas do que antes', 'Trabalham menos horas', 'Foram demitidos', 'Mudaram de cidade']],
+        ]),
+        ler('l-b2', 'B2', "The city council's decision to ban cars from the historic centre was initially met with fierce opposition from local shop owners, who feared a drop in sales. Two years on, however, footfall has increased, and many of those who protested now acknowledge that the pedestrianised streets have attracted more visitors.", [
+          ['Por que os lojistas eram contra?', ['Temiam perder vendas', 'Queriam mais estacionamento', 'Não gostavam de turistas', 'Achavam a obra cara']],
+          ['O que aconteceu depois de dois anos?', ['O movimento de pessoas aumentou', 'As lojas fecharam', 'Os carros voltaram', 'Os protestos cresceram']],
+        ]),
+        ler('l-c1', 'C1', "Critics argue that the novel's sprawling structure undermines its emotional impact, yet it is precisely this meandering quality that allows the author to capture the texture of everyday life. What some readers dismiss as self-indulgence, others regard as a deliberate refusal to impose neat resolutions on messy human experiences.", [
+          ['Segundo o texto, o que a estrutura dispersa do romance permite?', ['Captar a textura da vida cotidiana', 'Criar suspense', 'Simplificar a trama', 'Agradar aos críticos']],
+          ['Como alguns leitores interpretam a falta de desfechos arrumados?', ['Como uma recusa deliberada do autor', 'Como um erro de edição', 'Como falta de talento', 'Como influência dos críticos']],
+        ]),
+      ],
+    },
+    {
+      id: 'pronuncia',
+      titulo: 'Pronúncia',
+      descricao: 'Ouça a frase, depois grave você lendo em voz alta. O OpenPronounce dá uma nota de 0 a 100 (uma boa leitura de aprendiz fica perto de 80).',
+      adaptativa: false,
+      itens: [
+        falarFrase('p-a1', 'A1', 'I would like a cup of coffee, please.', 'Eu gostaria de uma xícara de café, por favor.', 'vogais de "would", "cup" e "coffee"'),
+        falarFrase('p-a2', 'A2', 'She walked to the park and played with her dog.', 'Ela caminhou até o parque e brincou com o cachorro.', 'terminação -ed de "walked" (t) e "played" (d)'),
+        falarFrase('p-b1', 'B1', 'I think this weather is better than last Thursday.', 'Acho que este tempo está melhor que na quinta passada.', 'o "th" de "think", "this", "weather", "than" e "Thursday"'),
+        falarFrase('p-b2', 'B2', 'The sheep on the ship looked thirsty and tired.', 'A ovelha no navio parecia com sede e cansada.', 'vogal longa de "sheep" contra a curta de "ship"'),
+        falarFrase('p-c1', 'C1', "Her thorough research changed the world's perception entirely.", 'A pesquisa minuciosa dela mudou completamente a percepção do mundo.', '"thorough", "research" e "world\'s"'),
+      ],
+    },
+    {
+      id: 'escrita',
+      titulo: 'Escrita',
+      descricao: 'Escreva em inglês, sem tradutor. Não há nota automática: o texto vai na exportação para ser corrigido na avaliação.',
+      adaptativa: false,
+      itens: [
+        escrever('w-1', 'A1', 'Apresente-se em inglês, em 3 a 5 frases: seu nome, onde mora, o que faz e do que gosta.', 20),
+        escrever('w-2', 'B1', 'Conte, em 60 a 100 palavras, uma viagem ou experiência marcante e o que você aprendeu com ela.', 60),
+      ],
+    },
+  ],
+};

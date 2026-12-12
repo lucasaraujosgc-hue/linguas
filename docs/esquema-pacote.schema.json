@@ -1,0 +1,917 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lucasaraujosgc-hue/linguas/docs/esquema-pacote.schema.json",
+  "title": "Pacote de módulos da Academia de Línguas (formato linguas.pacote, versão 1)",
+  "type": "object",
+  "required": [
+    "formato",
+    "versao",
+    "id",
+    "idioma",
+    "titulo",
+    "criadoEm",
+    "modulos"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "formato": {
+      "const": "linguas.pacote"
+    },
+    "versao": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+      "description": "id do pacote, ex.: \"en-2026-12-20-a2\""
+    },
+    "idioma": {
+      "enum": [
+        "en",
+        "it"
+      ],
+      "description": "\"en\" = inglês, \"it\" = italiano"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "criadoEm": {
+      "type": "string",
+      "description": "data ISO, ex.: \"2026-12-20\""
+    },
+    "autor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "baseadoEm": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "data/hora da exportação de resultados que originou o pacote"
+    },
+    "descricao": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "avaliacao": {
+      "$ref": "#/$defs/avaliacao"
+    },
+    "modulos": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/modulo"
+      }
+    }
+  },
+  "$defs": {
+    "avaliacao": {
+      "type": "object",
+      "description": "avaliação do professor, mostrada no app (tela Progresso e na página de cada módulo)",
+      "required": [
+        "resumo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "resumo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000
+        },
+        "nivelEstimado": {
+          "enum": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ],
+          "description": "nível atual estimado; o app passa a usar este nível"
+        },
+        "pontosFortes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "maxItems": 20
+        },
+        "aMelhorar": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "maxItems": 20
+        },
+        "proximosPassos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "maxItems": 20
+        },
+        "modulos": {
+          "type": "array",
+          "description": "nota (0 a 10) e comentário de cada módulo já feito (ids de módulos anteriores)",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "comentario"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "nota": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "comentario": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              }
+            }
+          }
+        }
+      }
+    },
+    "modulo": {
+      "type": "object",
+      "required": [
+        "id",
+        "idioma",
+        "nivel",
+        "titulo",
+        "descricao",
+        "licoes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+          "description": "único entre todos os pacotes; um id já existente substitui o módulo antigo"
+        },
+        "idioma": {
+          "enum": [
+            "en",
+            "it"
+          ],
+          "description": "igual ao do pacote"
+        },
+        "nivel": {
+          "enum": [
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "descricao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "objetivos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 6000
+          },
+          "maxItems": 12
+        },
+        "habilidades": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "vocabulario",
+              "gramatica",
+              "escuta",
+              "leitura",
+              "escrita",
+              "pronuncia"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "ordem": {
+          "type": "number",
+          "description": "ordem dentro do pacote (menor primeiro)"
+        },
+        "licoes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/licao"
+          }
+        }
+      }
+    },
+    "licao": {
+      "type": "object",
+      "required": [
+        "id",
+        "titulo",
+        "exercicios"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+          "description": "único dentro do módulo"
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "explicacao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "description": "teoria curta em português; aceita **negrito**, *itálico* e listas com \"- \""
+        },
+        "exercicios": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 60,
+          "items": {
+            "$ref": "#/$defs/exercicio"
+          }
+        }
+      }
+    },
+    "exercicio": {
+      "oneOf": [
+        {
+          "type": "object",
+          "description": "apresenta uma frase com áudio (sem nota); entra nas revisões se revisar != false",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "apresentacao"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "traducao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "nota": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            },
+            "revisar": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "texto",
+            "traducao"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "cartões de palavras com áudio (sem nota); todos entram nas revisões (repetição espaçada)",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "vocabulario"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "itens": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 40,
+              "items": {
+                "type": "object",
+                "required": [
+                  "termo",
+                  "traducao"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "termo": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "traducao": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "exemplo": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  },
+                  "exemploTraducao": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "itens"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "múltipla escolha; \"ouvir\" (opcional) é lido em voz alta antes",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "multipla"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "enunciado": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "ouvir": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "opcoes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "minItems": 2,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "description": "o app embaralha as opções na tela"
+            },
+            "correta": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "índice (a partir de 0) da opção correta dentro de \"opcoes\""
+            },
+            "explicacao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "enunciado",
+            "opcoes",
+            "correta"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "completar a lacuna \"___\" digitando",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "lacuna"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "frase": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000,
+              "description": "com exatamente uma lacuna \"___\""
+            },
+            "respostas": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "minItems": 1,
+              "maxItems": 30,
+              "description": "todas as respostas aceitas; o app ignora maiúsculas, pontuação final e contrações do inglês"
+            },
+            "traducao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "dica": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "explicacao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "frase",
+            "respostas"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "traduzir digitando",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "traducao"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "origem": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "sentido": {
+              "enum": [
+                "para-alvo",
+                "para-portugues"
+              ]
+            },
+            "respostas": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "minItems": 1,
+              "maxItems": 30,
+              "description": "todas as respostas aceitas; o app ignora maiúsculas, pontuação final e contrações do inglês"
+            },
+            "dica": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "explicacao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "origem",
+            "sentido",
+            "respostas"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "montar a frase tocando nas palavras embaralhadas",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "ordenar"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "resposta": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "traducao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "extras": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "maxItems": 6,
+              "description": "palavras que sobram (distratores)"
+            },
+            "explicacao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "resposta"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "ouvir (voz do navegador) e escrever o que ouviu",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "ditado"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            },
+            "traducao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "texto"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "compreensão auditiva: o texto \"ouvir\" não aparece na tela",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "escuta"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "ouvir": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1500
+            },
+            "pergunta": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "opcoes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "minItems": 2,
+              "maxItems": 6,
+              "uniqueItems": true,
+              "description": "o app embaralha as opções na tela"
+            },
+            "correta": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5,
+              "description": "índice (a partir de 0) da opção correta dentro de \"opcoes\""
+            },
+            "explicacao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "ouvir",
+            "pergunta",
+            "opcoes",
+            "correta"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "texto com perguntas de múltipla escolha",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "leitura"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            },
+            "traducao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 6000
+            },
+            "perguntas": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "required": [
+                  "pergunta",
+                  "opcoes",
+                  "correta"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "pergunta": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "opcoes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    },
+                    "minItems": 2,
+                    "maxItems": 6,
+                    "uniqueItems": true,
+                    "description": "o app embaralha as opções na tela"
+                  },
+                  "correta": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5,
+                    "description": "índice (a partir de 0) da opção correta dentro de \"opcoes\""
+                  },
+                  "explicacao": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6000
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "texto",
+            "perguntas"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "ler a frase em voz alta; o OpenPronounce dá a nota (até ~10 palavras)",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "pronuncia"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "texto": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "traducao": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "foco": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500,
+              "description": "o som trabalhado, ex.: \"th em think\""
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "texto"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "description": "texto livre (sem nota automática): volta na próxima exportação para correção",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+              "description": "letras minúsculas, números e hífens"
+            },
+            "tipo": {
+              "const": "escrita"
+            },
+            "habilidade": {
+              "enum": [
+                "vocabulario",
+                "gramatica",
+                "escuta",
+                "leitura",
+                "escrita",
+                "pronuncia"
+              ]
+            },
+            "proposta": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1500
+            },
+            "minPalavras": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "dica": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "id",
+            "tipo",
+            "proposta"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+// Barra de correção que aparece depois de "Verificar" nas lições.
+import { useEffect, useRef, type ReactNode } from 'react';
+import type { Veredito } from '../../lib/normalizar';
+import { IconCerto, IconErrado } from '../Icons';
+import { Texto } from '../Texto';
+
+const TITULO: Record<Veredito, string> = { certo: 'Muito bem!', quase: 'Quase!', errado: 'Não foi dessa vez' };
+
+export function Feedback({
+  veredito,
+  esperado,
+  explicacao,
+  aviso,
+  children,
+  onContinuar,
+}: {
+  veredito: Veredito;
+  esperado?: string;
+  explicacao?: string;
+  aviso?: string;
+  children?: ReactNode;
+  onContinuar: () => void;
+}) {
+  const botao = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    botao.current?.focus({ preventScroll: true });
+  }, []);
+  return (
+    <div className={`feedback ${veredito}`} role="status">
+      <div className="feedback-corpo">
+        <div className="feedback-titulo">
+          {veredito === 'errado' ? <IconErrado /> : <IconCerto />}
+          {TITULO[veredito]}
+        </div>
+        {aviso && <p>{aviso}</p>}
+        {veredito !== 'certo' && esperado && (
+          <p>
+            Resposta: <b>{esperado}</b>
+          </p>
+        )}
+        {children}
+        {explicacao && <Texto texto={explicacao} className="small" />}
+      </div>
+      <button ref={botao} type="button" className="btn btn-primario" onClick={onContinuar}>
+        Continuar
+      </button>
+    </div>
+  );
+}
