@@ -4,6 +4,7 @@ import type { ExApresentacao, ExVocabulario } from '../../../shared/pacote.mjs';
 import { Ouvir } from '../Ouvir';
 import { Pronunciar } from '../Pronunciar';
 import { Texto } from '../Texto';
+import { TextoFalado } from '../TextoFalado';
 import { resultado, type PropsExercicio } from './tipos';
 
 export function ExApresentacaoView({ ex, idioma, origem, onConcluir }: PropsExercicio<ExApresentacao>) {
@@ -13,7 +14,7 @@ export function ExApresentacaoView({ ex, idioma, origem, onConcluir }: PropsExer
       <div className="ex-rotulo">Nova frase</div>
       <div className="cartao-frase">
         <p className="frase-grande" lang={idioma}>
-          {ex.texto}
+          <TextoFalado texto={ex.texto} idioma={idioma} />
         </p>
         <Ouvir texto={ex.texto} idioma={idioma} auto />
         <p className="traducao">{ex.traducao}</p>
@@ -46,12 +47,14 @@ export function ExVocabularioView({ ex, idioma, onConcluir }: PropsExercicio<ExV
             <Ouvir texto={it.termo} idioma={idioma} />
             <div>
               <div className="vocab-termo" lang={idioma}>
-                {it.termo}
+                <TextoFalado texto={it.termo} idioma={idioma} />
               </div>
               <div className="vocab-trad">{it.traducao}</div>
               {it.exemplo && (
                 <div className="vocab-ex">
-                  <span lang={idioma}>{it.exemplo}</span>
+                  <span lang={idioma}>
+                    <TextoFalado texto={it.exemplo} idioma={idioma} />
+                  </span>
                   {it.exemploTraducao && <span className="muted"> · {it.exemploTraducao}</span>}
                 </div>
               )}

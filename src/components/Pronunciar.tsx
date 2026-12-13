@@ -1,7 +1,7 @@
 // Grava a pessoa lendo a frase e mostra a avaliação.
 // Com o serviço de pronúncia no ar: OpenPronounce (nota de 0 a 100, palavras e sons trocados).
 // Sem ele: reconhecimento de voz do navegador (só confere se as palavras foram entendidas).
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { Idioma } from '../../shared/pacote.mjs';
 import type { PronunciaRegistro } from '../../shared/progresso.mjs';
 import { useStatusServidor, type StatusServidor } from '../lib/api';
@@ -11,6 +11,7 @@ import { avaliarNoNavegador, avaliarNoServidor, faixa, registrarPronuncia, type 
 import { getProgresso } from '../lib/store';
 import { pararFala } from '../lib/tts';
 import { IconMic, IconParar } from './Icons';
+import { PalavraFalada } from './TextoFalado';
 
 export type MetodoPronuncia = 'openpronounce' | 'navegador' | 'nenhum';
 
@@ -214,9 +215,14 @@ export function ResultadoPronunciaView({ r, idioma }: { r: ResultadoPronuncia; i
         )}
         <p className="pron-frase">
           {r.palavras.map((p, i) => (
-            <span key={i} className={p.erro ? (p.faltou ? 'p-faltou' : 'p-erro') : 'p-ok'} title={p.erro && p.esperado ? `esperado /${p.esperado}/, ouvido /${p.ouvido ?? ''}/` : undefined}>
-              {p.palavra}{' '}
-            </span>
+            <Fragment key={i}>
+              <PalavraFalada
+                palavra={p.palavra}
+                idioma={idioma}
+                className={p.erro ? (p.faltou ? 'p-faltou' : 'p-erro') : 'p-ok'}
+                title={p.erro && p.esperado ? `esperado /${p.esperado}/, ouvido /${p.ouvido ?? ''}/` : undefined}
+              />{' '}
+            </Fragment>
           ))}
         </p>
         {erradas.length > 0 && (

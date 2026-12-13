@@ -898,6 +898,42 @@ details summary {
   margin: 6px 0;
 }
 
+/* ---------- palavras tocáveis: tocar numa palavra fala só ela ---------- */
+.palavra {
+  display: inline;
+  margin: 0;
+  padding: 0 0.05em;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted var(--linha-forte);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.24em;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.palavra-grupo {
+  white-space: nowrap;
+}
+.palavra:active,
+.palavra.falando {
+  background: var(--prim-claro);
+  color: var(--prim);
+  text-decoration-color: var(--prim);
+}
+@media (hover: hover) {
+  .palavra:hover {
+    text-decoration-color: var(--prim);
+  }
+}
+
 /* ---------- botões (com degrau embaixo) e campos ---------- */
 .btn {
   --b: var(--superficie);

@@ -65,7 +65,11 @@ export function falar(texto: string, idioma: Idioma, opcoes: OpcoesFala = {}) {
     return;
   }
   const synth = window.speechSynthesis;
-  synth.cancel();
+  const minha = ++geracao;
+  // No Safari, um speak() logo depois de cancel() pode ser descartado: só cancela se algo está tocando
+  // e, nesse caso, espera o cancelamento assentar (a fala anterior já liberou o áudio no iPhone).
+  const ocupado = synth.speaking || synth.pending;
+  if (ocupado) synth.cancel();
   const u = new SpeechSynthesisUtterance(texto);
   const voz = vozEscolhida(idioma);
   const aj = getProgresso().ajustes;
@@ -74,11 +78,20 @@ export function falar(texto: string, idioma: Idioma, opcoes: OpcoesFala = {}) {
   u.rate = Math.max(0.5, Math.min(1.3, aj.velocidade * (opcoes.lento ? 0.7 : 1)));
   u.onend = () => opcoes.aoTerminar?.();
   u.onerror = () => opcoes.aoTerminar?.();
-  synth.speak(u);
-  // Chrome às vezes "trava" a fila depois de muito tempo parado
-  if (synth.paused) synth.resume();
+  const tocar = () => {
+    if (minha !== geracao) return; // outro toque tomou o lugar desta fala
+    synth.speak(u);
+    // Chrome às vezes "trava" a fila depois de muito tempo parado
+    if (synth.paused) synth.resume();
+  };
+  if (ocupado) window.setTimeout(tocar, 150);
+  else tocar();
 }
 
+let geracao = 0;
+
 export function pararFala() {
-  if (ttsDisponivel()) window.speechSynthesis.cancel();
+  if (!ttsDisponivel()) return;
+  geracao++;
+  window.speechSynthesis.cancel();
 }
