@@ -1,6 +1,7 @@
 // Barra de correção que aparece depois de "Verificar" nas lições.
 import { useEffect, useRef, type ReactNode } from 'react';
 import type { Veredito } from '../../lib/normalizar';
+import { tocarSom } from '../../lib/sons';
 import { IconCerto, IconErrado } from '../Icons';
 import { Texto } from '../Texto';
 
@@ -24,12 +25,13 @@ export function Feedback({
   const botao = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     botao.current?.focus({ preventScroll: true });
+    tocarSom(veredito);
   }, []);
   return (
     <div className={`feedback ${veredito}`} role="status">
       <div className="feedback-corpo">
         <div className="feedback-titulo">
-          {veredito === 'errado' ? <IconErrado /> : <IconCerto />}
+          <span className="feedback-icone">{veredito === 'errado' ? <IconErrado /> : <IconCerto />}</span>
           {TITULO[veredito]}
         </div>
         {aviso && <p>{aviso}</p>}
@@ -41,7 +43,7 @@ export function Feedback({
         {children}
         {explicacao && <Texto texto={explicacao} className="small" />}
       </div>
-      <button ref={botao} type="button" className="btn btn-primario" onClick={onContinuar}>
+      <button ref={botao} type="button" className="btn btn-primario btn-bloco" onClick={onContinuar}>
         Continuar
       </button>
     </div>

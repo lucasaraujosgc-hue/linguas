@@ -74,14 +74,14 @@ export function notaExercicio(r: ResultadoPronuncia): number {
 export function faixa(r: Pick<ResultadoPronuncia, 'nota' | 'fonte'>): { rotulo: string; cor: string } {
   const n = r.nota ?? 0;
   if (r.fonte === 'navegador') {
-    if (n >= 90) return { rotulo: 'Entendido', cor: 'var(--verde)' };
-    if (n >= 70) return { rotulo: 'Quase tudo entendido', cor: 'var(--amarelo)' };
-    return { rotulo: 'Pouco entendido', cor: 'var(--vermelho)' };
+    if (n >= 90) return { rotulo: 'Entendido', cor: 'var(--certo)' };
+    if (n >= 70) return { rotulo: 'Quase tudo entendido', cor: 'var(--quase)' };
+    return { rotulo: 'Pouco entendido', cor: 'var(--erro)' };
   }
-  if (n >= 75) return { rotulo: 'Muito boa', cor: 'var(--verde)' };
-  if (n >= 60) return { rotulo: 'Boa', cor: 'var(--verde-2)' };
-  if (n >= 45) return { rotulo: 'Compreensível', cor: 'var(--amarelo)' };
-  return { rotulo: 'Precisa praticar', cor: 'var(--vermelho)' };
+  if (n >= 75) return { rotulo: 'Muito boa', cor: 'var(--certo)' };
+  if (n >= 60) return { rotulo: 'Boa', cor: 'var(--lima)' };
+  if (n >= 45) return { rotulo: 'Compreensível', cor: 'var(--quase)' };
+  return { rotulo: 'Precisa praticar', cor: 'var(--erro)' };
 }
 
 export function registrarPronuncia(r: ResultadoPronuncia, texto: string, idioma: Idioma, ref: string): PronunciaRegistro {

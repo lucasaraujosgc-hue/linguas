@@ -5,11 +5,14 @@ import type { Exercicio as Ex, Habilidade, Licao as TLicao } from '../../shared/
 import type { ContagemHabilidade, ErroRegistrado } from '../../shared/progresso.mjs';
 import { Exercicio } from '../components/exercicios/Exercicio';
 import type { ResultadoExercicio } from '../components/exercicios/tipos';
-import { IconErrado, IconSeta } from '../components/Icons';
+import { Confete } from '../components/Confete';
+import { IconErrado, IconEstrela } from '../components/Icons';
+import { Mascote } from '../components/Mascote';
 import { Texto } from '../components/Texto';
 import { Barra, Vazio } from '../components/ui';
 import { moduloPorId, useModulos } from '../lib/pacotes';
 import { navigate } from '../lib/router';
+import { tocarSom } from '../lib/sons';
 import { idCartao, novoCartao } from '../lib/srs';
 import { atualizarProgresso, getProgresso, registrarAtividade } from '../lib/store';
 import { NOTA_MINIMA, proximaLicao } from '../lib/trilha';
@@ -22,6 +25,7 @@ interface Resumo {
   porHabilidade: Partial<Record<Habilidade, ContagemHabilidade>>;
   erros: ErroRegistrado[];
   minutos: number;
+  xp: number;
 }
 
 /** Efeitos de cada exercício: cartões de revisão e textos livres. */
@@ -115,8 +119,10 @@ export default function Licao({ moduloId, licaoId }: { moduloId: string; licaoId
         at: agora,
       };
     });
-    registrarAtividade({ xp: 10 + Math.round((nota ?? 1) * 10), minutos: segundos / 60, exercicios: todos.length, licoes: 1 });
-    setResumo({ nota, porHabilidade, erros, minutos: Math.max(1, Math.round(segundos / 60)) });
+    const xp = 10 + Math.round((nota ?? 1) * 10);
+    registrarAtividade({ xp, minutos: segundos / 60, exercicios: todos.length, licoes: 1 });
+    setResumo({ nota, porHabilidade, erros, minutos: Math.max(1, Math.round(segundos / 60)), xp });
+    tocarSom(nota === null || nota >= NOTA_MINIMA ? 'fim' : 'quase');
     setFase('fim');
     window.scrollTo(0, 0);
   }
@@ -134,24 +140,40 @@ export default function Licao({ moduloId, licaoId }: { moduloId: string; licaoId
 
   function sair() {
     if (fase === 'exercicios' && resultados.length > 0 && !window.confirm('Sair da lição? Esta tentativa não será salva.')) return;
-    navigate(`/modulo/${encodeURIComponent(moduloId)}`);
+    navigate('/trilha');
   }
+
+  const numero = modulo.licoes.findIndex((l) => l.id === licaoId) + 1;
 
   if (fase === 'intro') {
     return (
-      <div className="pagina estreita">
-        <button type="button" className="link voltar" onClick={sair}>
-          ← {modulo.titulo}
-        </button>
-        <div className="cartao">
-          <div className="ex-rotulo">
-            {modulo.nivel} · Lição {modulo.licoes.findIndex((l) => l.id === licaoId) + 1} de {modulo.licoes.length}
+      <div className="pagina estreita licao licao-intro" data-nivel={modulo.nivel}>
+        <div className="licao-topo">
+          <button type="button" className="icone-btn" onClick={sair} aria-label="Voltar para a unidade">
+            <IconErrado />
+          </button>
+          <span className="licao-topo-titulo">
+            Lição {numero} de {modulo.licoes.length}
+          </span>
+        </div>
+        <div className="intro-cabeca">
+          <Mascote pose="fones" largura={104} cor="var(--u)" />
+          <div>
+            <p className="intro-modulo">{modulo.titulo}</p>
+            <h1>{licao.titulo}</h1>
           </div>
-          <h1>{licao.titulo}</h1>
-          {licao.explicacao ? <Texto texto={licao.explicacao} /> : <p className="muted">Sem teoria nesta lição: direto para a prática.</p>}
-          <p className="small muted">{licao.exercicios.length} exercícios. Use fones de ouvido e um lugar onde você possa falar em voz alta.</p>
-          <button type="button" className="btn btn-primario btn-bloco" onClick={comecar}>
-            Começar <IconSeta />
+        </div>
+        {licao.explicacao ? (
+          <div className="cartao explicacao">
+            <Texto texto={licao.explicacao} />
+          </div>
+        ) : (
+          <p className="muted">Sem teoria nesta lição: direto para a prática.</p>
+        )}
+        <p className="small muted">{licao.exercicios.length} exercícios. Use fones de ouvido e fique num lugar onde você possa falar em voz alta.</p>
+        <div className="ex-acoes">
+          <button type="button" className="btn btn-primario" onClick={comecar}>
+            Começar
           </button>
         </div>
       </div>
@@ -161,13 +183,13 @@ export default function Licao({ moduloId, licaoId }: { moduloId: string; licaoId
   if (fase === 'exercicios') {
     const ex = licao.exercicios[idx];
     return (
-      <div className="pagina estreita licao">
+      <div className="pagina estreita licao" data-nivel={modulo.nivel}>
         <div className="licao-topo">
           <button type="button" className="icone-btn" onClick={sair} aria-label="Sair da lição">
             <IconErrado />
           </button>
           <Barra valor={idx / licao.exercicios.length} />
-          <span className="tiny muted">
+          <span className="licao-topo-conta">
             {idx + 1}/{licao.exercicios.length}
           </span>
         </div>
@@ -176,72 +198,99 @@ export default function Licao({ moduloId, licaoId }: { moduloId: string; licaoId
     );
   }
 
-  const proxNoModulo = modulo.licoes[modulo.licoes.findIndex((l) => l.id === licaoId) + 1];
+  const proxNoModulo = modulo.licoes[numero];
   const proxTrilha = proximaLicao(getProgresso(), idioma);
   const r = resumo!;
+  const concluiu = r.nota === null || r.nota >= NOTA_MINIMA;
+  const estrelas = r.nota === null ? 3 : r.nota >= 0.95 ? 3 : r.nota >= 0.8 ? 2 : r.nota >= NOTA_MINIMA ? 1 : 0;
   return (
-    <div className="pagina estreita">
-      <div className="cartao fim-licao">
-        <div className="ex-rotulo">{licao.titulo}</div>
-        <div className="nota-grande">{r.nota === null ? 'Concluída' : pct(r.nota)}</div>
-        <p>
-          {r.nota === null
-            ? 'Lição feita. As palavras novas foram para as suas revisões.'
-            : r.nota >= 0.85
-              ? 'Excelente! Você domina este conteúdo.'
-              : r.nota >= NOTA_MINIMA
-                ? 'Boa! Lição concluída. Os erros abaixo valem uma revisada.'
-                : `Abaixo de ${pct(NOTA_MINIMA)}: refaça a lição para concluí-la.`}
-        </p>
-        <p className="tiny muted">{r.minutos} min de estudo</p>
-        {Object.entries(r.porHabilidade).length > 0 && (
-          <div className="habilidades">
-            {Object.entries(r.porHabilidade).map(([h, c]) => (
-              <div key={h} className="hab-linha">
-                <span>{NOME_HAB[h as Habilidade]}</span>
-                <Barra valor={c!.total ? c!.acertos / c!.total : 0} />
-                <b>{c!.total ? pct(c!.acertos / c!.total) : '–'}</b>
-              </div>
-            ))}
-          </div>
-        )}
-        {r.erros.length > 0 && (
-          <div className="erros-lista">
-            <h3>Para revisar</h3>
-            {r.erros.map((e, i) => (
-              <div key={i} className="erro-item">
-                <div className="small">{e.pergunta}</div>
-                {e.resposta && <div className="tiny">Você: <span className="txt-erro">{e.resposta}</span></div>}
-                <div className="tiny">Certo: <span className="txt-certo">{e.esperado}</span></div>
-              </div>
-            ))}
-          </div>
-        )}
-        <div className="botoes-coluna">
-          {proxNoModulo ? (
-            <button type="button" className="btn btn-primario btn-bloco" onClick={() => navigate(`/licao/${encodeURIComponent(moduloId)}/${encodeURIComponent(proxNoModulo.id)}`)}>
-              Próxima lição: {proxNoModulo.titulo}
-            </button>
-          ) : proxTrilha ? (
-            <button
-              type="button"
-              className="btn btn-primario btn-bloco"
-              onClick={() => navigate(`/licao/${encodeURIComponent(proxTrilha.info.modulo.id)}/${encodeURIComponent(proxTrilha.licao.id)}`)}
-            >
-              Continuar a trilha: {proxTrilha.licao.titulo}
-            </button>
-          ) : (
-            <button type="button" className="btn btn-primario btn-bloco" onClick={() => navigate('/progresso')}>
-              Trilha em dia: exportar resultados para avaliação
-            </button>
-          )}
-          <button type="button" className="btn btn-bloco" onClick={comecar}>
-            Refazer a lição
-          </button>
-          <button type="button" className="btn btn-fantasma btn-bloco" onClick={() => navigate(`/modulo/${encodeURIComponent(moduloId)}`)}>
-            Voltar ao módulo
-          </button>
+    <div className="pagina estreita fim-licao" data-nivel={modulo.nivel}>
+      {concluiu && <Confete />}
+      <Mascote pose={concluiu ? 'festa' : 'pensa'} largura={128} cor="var(--u)" />
+      <h1>{concluiu ? 'Lição concluída!' : 'Quase lá'}</h1>
+      <p className="fim-msg">
+        {r.nota === null
+          ? 'As palavras novas foram para as suas revisões.'
+          : r.nota >= 0.85
+            ? 'Excelente! Você domina este conteúdo.'
+            : concluiu
+              ? 'Boa! Os erros abaixo valem uma revisada.'
+              : `Para concluir, você precisa de ${pct(NOTA_MINIMA)}. Refaça a lição com calma.`}
+      </p>
+      <div className="fim-estrelas" aria-label={`${estrelas} de 3 estrelas`}>
+        {[1, 2, 3].map((i) => (
+          <IconEstrela key={i} className={i <= estrelas ? 'ganha' : ''} style={{ animationDelay: `${0.15 + i * 0.18}s` }} />
+        ))}
+      </div>
+      <div className="fim-blocos">
+        <div className="bloco bloco-ouro">
+          <span>Pontos</span>
+          <b>+{r.xp}</b>
         </div>
+        <div className="bloco bloco-certo">
+          <span>Acertos</span>
+          <b>{r.nota === null ? '100%' : pct(r.nota)}</b>
+        </div>
+        <div className="bloco bloco-azul">
+          <span>Tempo</span>
+          <b>{r.minutos} min</b>
+        </div>
+      </div>
+
+      {Object.entries(r.porHabilidade).length > 0 && (
+        <section className="cartao habilidades">
+          <h2>Por habilidade</h2>
+          {Object.entries(r.porHabilidade).map(([h, c]) => (
+            <div key={h} className="hab-linha">
+              <span>{NOME_HAB[h as Habilidade]}</span>
+              <Barra valor={c!.total ? c!.acertos / c!.total : 0} />
+              <b>{c!.total ? pct(c!.acertos / c!.total) : '–'}</b>
+            </div>
+          ))}
+        </section>
+      )}
+      {r.erros.length > 0 && (
+        <section className="cartao erros-lista">
+          <h2>Para revisar</h2>
+          {r.erros.map((e, i) => (
+            <div key={i} className="erro-item">
+              <div className="erro-pergunta">{e.pergunta}</div>
+              {e.resposta && (
+                <div className="small">
+                  Você: <span className="txt-erro">{e.resposta}</span>
+                </div>
+              )}
+              <div className="small">
+                Certo: <span className="txt-certo">{e.esperado}</span>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+      <div className="botoes-coluna">
+        {proxNoModulo ? (
+          <button type="button" className="btn btn-primario btn-bloco" onClick={() => navigate(`/licao/${encodeURIComponent(moduloId)}/${encodeURIComponent(proxNoModulo.id)}`)}>
+            Próxima lição: {proxNoModulo.titulo}
+          </button>
+        ) : proxTrilha ? (
+          <button
+            type="button"
+            className="btn btn-primario btn-bloco"
+            onClick={() => navigate(`/licao/${encodeURIComponent(proxTrilha.info.modulo.id)}/${encodeURIComponent(proxTrilha.licao.id)}`)}
+          >
+            Continuar a trilha: {proxTrilha.licao.titulo}
+          </button>
+        ) : (
+          <button type="button" className="btn btn-primario btn-bloco" onClick={() => navigate('/progresso')}>
+            Exportar os resultados para avaliação
+          </button>
+        )}
+        <button type="button" className="btn btn-bloco" onClick={comecar}>
+          Refazer a lição
+        </button>
+        <button type="button" className="btn btn-fantasma btn-bloco" onClick={() => navigate('/trilha')}>
+          Voltar para a trilha
+        </button>
       </div>
     </div>
   );

@@ -1,9 +1,11 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import type { Idioma } from '../shared/pacote.mjs';
+import { BarraTopo } from './components/BarraTopo';
 import { IconAjustes, IconCartoes, IconInicio, IconMic, IconProgresso, IconTeste, IconTrilha } from './components/Icons';
 import { iniciarSincronizacao } from './lib/api';
 import './lib/pacotes';
 import { useRoute } from './lib/router';
+import { useAjustes } from './lib/store';
 import Inicio from './views/Inicio';
 import Licao from './views/Licao';
 import Modulo from './views/Modulo';
@@ -27,7 +29,11 @@ const NAV: { href: string; rotulo: string; curto: string; icone: ReactNode; seco
 
 export default function App() {
   const { parts } = useRoute();
+  const aj = useAjustes();
   const [toast, setToast] = useState<string | null>(null);
+  useEffect(() => {
+    document.documentElement.dataset.tema = aj.tema;
+  }, [aj.tema]);
   useEffect(() => {
     iniciarSincronizacao();
     let t: number | undefined;
@@ -76,7 +82,8 @@ export default function App() {
   const emLicao = secao === 'licao' || (secao === 'nivelamento' && !!parts[1]);
 
   return (
-    <div className={'app' + (emLicao ? ' em-licao' : '')}>
+    <div className={'app' + (emLicao ? ' em-licao' : '')} data-idioma={aj.idiomaAtivo}>
+      <div className="faixa-status" aria-hidden />
       <aside className="barra-lateral">
         <a className="marca" href="#/">
           <span className="marca-logo" aria-hidden>
@@ -92,18 +99,23 @@ export default function App() {
           </a>
         ))}
       </aside>
-      <main className="principal">
-        <Suspense fallback={<div className="vazio">Carregando…</div>}>{pagina}</Suspense>
-      </main>
-      <nav className="nav-inferior">
+      <div className="coluna">
+        {!emLicao && <BarraTopo />}
+        <main className="principal">
+          <Suspense fallback={<div className="vazio">Carregando…</div>}>{pagina}</Suspense>
+        </main>
+      </div>
+      <nav className="nav-inferior" aria-label="Seções">
         {NAV.filter((n) => n.celular).map((n) => (
-          <a key={n.href} href={n.href} className={n.secoes.includes(secao) ? 'ativo' : ''}>
-            {n.icone}
+          <a key={n.href} href={n.href} className={n.secoes.includes(secao) ? 'ativo' : ''} aria-current={n.secoes.includes(secao) ? 'page' : undefined}>
+            <span className="nav-icone">{n.icone}</span>
             {n.curto}
           </a>
         ))}
-        <a href="#/ajustes" className={secao === 'ajustes' || secao === 'nivelamento' ? 'ativo' : ''}>
-          <IconAjustes />
+        <a href="#/ajustes" className={secao === 'ajustes' || secao === 'nivelamento' ? 'ativo' : ''} aria-current={secao === 'ajustes' ? 'page' : undefined}>
+          <span className="nav-icone">
+            <IconAjustes />
+          </span>
           Mais
         </a>
       </nav>

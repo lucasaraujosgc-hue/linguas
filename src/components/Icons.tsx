@@ -131,3 +131,61 @@ export const IconProfessor = (p: P) => (
     <path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" />
   </svg>
 );
+
+// ---------- ícones cheios (nós da trilha, barra do topo) ----------
+const cheio = (p: P) => ({ viewBox: '0 0 24 24', width: 24, height: 24, fill: 'currentColor', 'aria-hidden': true, ...p });
+
+export const IconEstrela = (p: P) => (
+  <svg {...cheio(p)}>
+    <path d="M12 2.8c.4 0 .8.2 1 .6l2.3 4.7 5.2.8c.9.1 1.3 1.3.6 1.9l-3.8 3.7.9 5.2c.2.9-.8 1.6-1.6 1.2L12 18.4l-4.6 2.5c-.8.4-1.8-.3-1.6-1.2l.9-5.2-3.8-3.7c-.7-.6-.3-1.8.6-1.9l5.2-.8L11 3.4c.2-.4.6-.6 1-.6z" />
+  </svg>
+);
+export const IconCertoGrosso = (p: P) => (
+  <svg {...base(p)} strokeWidth={3.4}>
+    <path d="m5 12.8 4.4 4.4L19 7.6" />
+  </svg>
+);
+export const IconTrofeu = (p: P) => (
+  <svg {...cheio(p)}>
+    <path d="M7 3h10a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v1.5a4.5 4.5 0 0 1-4.1 4.5A6 6 0 0 1 13 15.9V18h3a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h3v-2.1A6 6 0 0 1 7.1 12 4.5 4.5 0 0 1 3 7.5V6a1 1 0 0 1 1-1h2V4a1 1 0 0 1 1-1zm11 4v2.7c.8-.4 1.3-1.2 1.4-2.1V7H18zM6 7H4.6v.6c.1.9.6 1.7 1.4 2.1V7z" />
+  </svg>
+);
+export const IconFone = (p: P) => (
+  <svg {...cheio(p)}>
+    <path d="M12 3a9 9 0 0 0-9 9v5.5A2.5 2.5 0 0 0 5.5 20H7a1 1 0 0 0 1-1v-5.5a1 1 0 0 0-1-1H5V12a7 7 0 0 1 14 0v.5h-2a1 1 0 0 0-1 1V19a1 1 0 0 0 1 1h1.5a2.5 2.5 0 0 0 2.5-2.5V12a9 9 0 0 0-9-9z" />
+  </svg>
+);
+export const IconMicCheio = (p: P) => (
+  <svg {...cheio(p)}>
+    <rect x="8.5" y="2.5" width="7" height="12" rx="3.5" />
+    <path d="M5.5 10.5a1 1 0 0 1 2 0 4.5 4.5 0 0 0 9 0 1 1 0 1 1 2 0 6.5 6.5 0 0 1-5.5 6.4V20h2.2a1 1 0 1 1 0 2H8.8a1 1 0 1 1 0-2H11v-3.1a6.5 6.5 0 0 1-5.5-6.4z" />
+  </svg>
+);
+export const IconLivroCheio = (p: P) => (
+  <svg {...cheio(p)}>
+    <path d="M3 5.2c0-.6.4-1.1 1-1.3 2.6-.8 5.2-.6 7 .9v14.6c-1.9-1.3-4.3-1.5-6.9-.8A.9.9 0 0 1 3 17.8z" />
+    <path d="M21 5.2c0-.6-.4-1.1-1-1.3-2.6-.8-5.2-.6-7 .9v14.6c1.9-1.3 4.3-1.5 6.9-.8.5.2 1.1-.2 1.1-.8z" />
+  </svg>
+);
+export const IconLapis = (p: P) => (
+  <svg {...cheio(p)}>
+    <path d="M15.6 3.6a2.4 2.4 0 0 1 3.4 0l1.4 1.4a2.4 2.4 0 0 1 0 3.4L9.2 19.6a1 1 0 0 1-.5.3l-4.6 1.1a.9.9 0 0 1-1.1-1.1l1.1-4.6a1 1 0 0 1 .3-.5z" />
+  </svg>
+);
+export const IconChama = (p: P) => (
+  <svg {...cheio(p)}>
+    <path d="M12.6 2.3c.3-.3.8-.3 1.1 0 2.4 2.1 6.3 6.3 6.3 11.1A7.6 7.6 0 0 1 12.4 21 7.4 7.4 0 0 1 4 13.6c0-2.4 1-4.4 2.2-5.8.3-.4.9-.3 1.1.1.4 1 1 1.9 1.9 2.4.2-3 1.5-5.8 3.4-8z" />
+    <path d="M12.3 12.2c-.2-.2-.6-.2-.8 0-1.2 1.2-2.5 2.8-2.5 4.4a3.2 3.2 0 0 0 6.4.1c0-1.7-1.6-3.4-3.1-4.5z" fill="#fff" fillOpacity=".55" />
+  </svg>
+);
+export const IconCartoesCheio = (p: P) => (
+  <svg {...cheio(p)}>
+    <rect x="3" y="7" width="13" height="14" rx="2.6" />
+    <path d="M8 3.2h10.4A2.6 2.6 0 0 1 21 5.8v10.6c0 .6-.5 1-1 1s-1-.4-1-1V5.8c0-.3-.3-.6-.6-.6H8a1 1 0 1 1 0-2z" />
+  </svg>
+);
+export const IconSetaBaixo = (p: P) => (
+  <svg {...base(p)} strokeWidth={2.6}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);

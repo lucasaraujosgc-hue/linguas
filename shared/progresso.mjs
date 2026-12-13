@@ -18,6 +18,10 @@ export const AJUSTES_PADRAO = {
   /** tocar o áudio sozinho quando um exercício abre */
   autoOuvir: true,
   metaMinutos: 20,
+  /** aparência: 'auto' segue o sistema; 'claro' ou 'escuro' fixam o tema */
+  tema: 'auto',
+  /** sons de acerto, erro e fim de lição */
+  sons: true,
   at: 0,
 };
 
