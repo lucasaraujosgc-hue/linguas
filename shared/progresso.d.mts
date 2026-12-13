@@ -10,6 +10,8 @@ export interface Ajustes {
   velocidade: number;
   autoOuvir: boolean;
   metaMinutos: number;
+  tema: 'auto' | 'claro' | 'escuro';
+  sons: boolean;
   at: number;
 }
 

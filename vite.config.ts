@@ -25,7 +25,8 @@ function serviceWorker(): Plugin {
     apply: 'build',
     generateBundle(_opts, bundle) {
       const built = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
-      const pub = listPublic('public').filter((f) => !f.startsWith('.') && f !== 'sw.js');
+      // as telas de abertura do iPhone ficam de fora: o iOS as busca na instalação, e cada aparelho usa só uma
+      const pub = listPublic('public').filter((f) => !f.startsWith('.') && f !== 'sw.js' && !f.startsWith('splash/'));
       const files = ['./', 'index.html', ...built.filter((f) => f !== 'index.html'), ...pub].map((f) => (f === './' ? f : './' + f));
       const version = createHash('sha1').update(files.join('|') + Date.now()).digest('hex').slice(0, 10);
       const tpl = readFileSync('src/sw-template.js', 'utf8').replace('__PRECACHE__', JSON.stringify(files)).replace('__VERSION__', version);

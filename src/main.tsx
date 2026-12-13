@@ -1,7 +1,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import './fontes.css';
 import './styles.css';
 import App from './App';
+import { liberarSom } from './lib/sons';
+import { getProgresso } from './lib/store';
+
+// tema antes do primeiro desenho, para não piscar
+document.documentElement.dataset.tema = getProgresso().ajustes.tema ?? 'auto';
+// no iPhone o som só funciona depois de um toque
+document.addEventListener('pointerdown', liberarSom, { passive: true });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

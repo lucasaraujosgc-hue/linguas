@@ -82,6 +82,31 @@ export default function Ajustes() {
       </section>
 
       <section className="cartao">
+        <h2>Aparência e sons</h2>
+        <div className="campo">
+          <span className="rotulo">Tema</span>
+          <div className="seg seg-cheio" role="radiogroup" aria-label="Tema">
+            {(
+              [
+                ['auto', 'Automático'],
+                ['claro', 'Claro'],
+                ['escuro', 'Escuro'],
+              ] as const
+            ).map(([v, nome]) => (
+              <button key={v} type="button" role="radio" aria-checked={aj.tema === v} className={aj.tema === v ? 'ativo' : ''} onClick={() => mudarAjustes({ tema: v })}>
+                {nome}
+              </button>
+            ))}
+          </div>
+          <p className="tiny muted">No automático, o app segue o modo claro ou escuro do iPhone.</p>
+        </div>
+        <label className="interruptor">
+          <span>Sons de acerto, erro e fim de lição</span>
+          <input type="checkbox" role="switch" checked={aj.sons} onChange={(e) => mudarAjustes({ sons: e.target.checked })} />
+        </label>
+      </section>
+
+      <section className="cartao">
         <h2>Voz do navegador</h2>
         {!ttsDisponivel() ? (
           <p className="aviso">Este navegador não tem síntese de voz. Use o Chrome, o Edge ou o Safari.</p>
@@ -106,8 +131,8 @@ export default function Ajustes() {
               <input id="vel" type="range" min={0.6} max={1.2} step={0.05} value={aj.velocidade} onChange={(e) => mudarAjustes({ velocidade: Number(e.target.value) })} />
             </div>
             <label className="interruptor">
-              <input type="checkbox" checked={aj.autoOuvir} onChange={(e) => mudarAjustes({ autoOuvir: e.target.checked })} />
-              Tocar o áudio sozinho quando o exercício abrir
+              <span>Tocar o áudio sozinho quando o exercício abrir</span>
+              <input type="checkbox" role="switch" checked={aj.autoOuvir} onChange={(e) => mudarAjustes({ autoOuvir: e.target.checked })} />
             </label>
           </>
         )}

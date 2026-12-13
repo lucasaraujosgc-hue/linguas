@@ -15,12 +15,12 @@ Plataforma pessoal para aprender **inglês e italiano ao mesmo tempo**. Roda na 
 |---|---|
 | **Início** | Os dois idiomas lado a lado, com nível, módulos concluídos, revisões vencidas, sequência de dias, meta diária e a última avaliação recebida |
 | **Nivelamento** | Um teste por idioma, de A1 a C1, em cinco partes: gramática e vocabulário, escuta, leitura, pronúncia e escrita. As três primeiras são adaptativas: param quando o nível fica difícil demais. Leva de 15 a 25 minutos e continua de onde parou |
-| **Trilha** | Os módulos de cada idioma agrupados por nível (A1, A2, B1…), com o próximo passo em destaque e a nota de cada módulo |
+| **Trilha** | Um caminho por idioma: cada módulo é uma unidade com a cor do seu nível, e cada lição é um círculo (feita, próxima ou por fazer) com até três estrelas. O guia de cada unidade traz os objetivos, a avaliação recebida e a explicação das lições |
 | **Lições** | 11 tipos de exercício: apresentação com áudio, vocabulário, múltipla escolha, lacuna, tradução, montar a frase, ditado, escuta, leitura, pronúncia e escrita livre. No fim, a nota por habilidade e os erros para revisar |
 | **Pronúncia** | Laboratório: escolha ou digite uma frase, ouça (normal ou a 0,7×), grave e veja a nota, as palavras e os sons trocados, com dicas em português de como acertar cada som |
 | **Revisões** | Repetição espaçada, no estilo Anki, das palavras e frases das lições: o que você erra volta antes |
 | **Progresso** | O ciclo de avaliação (exportar, enviar ao Claude, importar), as avaliações recebidas, as notas por habilidade e os pacotes importados |
-| **Ajustes** | Voz e velocidade da fala, sotaque do inglês (americano ou britânico), meta diária, sincronização com a VPS e status do serviço de pronúncia |
+| **Ajustes** | Tema claro, escuro ou automático, sons de acerto e erro, voz e velocidade da fala, sotaque do inglês (americano ou britânico), meta diária, sincronização com a VPS e status do serviço de pronúncia |
 
 O app já vem com os dois testes de nivelamento e um módulo inicial por idioma (cumprimentos e o verbo *to be* / *essere*), que também serve para testar o áudio e o microfone. Os módulos seguintes chegam pelo ciclo de avaliação.
 
@@ -180,6 +180,7 @@ O código é **AGPL-3.0-or-later** (veja `LICENSE`), a mesma licença do OpenPro
 - **[OpenPronounce](https://github.com/OpenPronounce/OpenPronounce)** (AGPL-3.0): avaliação da pronúncia.
 - **Modelos Wav2Vec2** da Hugging Face, baixados na primeira subida: `facebook/wav2vec2-lv-60-espeak-cv-ft` (fonemas) e, no modo completo, os reconhecedores de inglês e italiano. Cada um tem a licença indicada na página do modelo.
 - **eSpeak NG** (GPL-3.0): transcrição fonética, dentro do contêiner de pronúncia.
+- **Nunito** (SIL Open Font License), a fonte do app.
 - **React**, **Vite** e **Express** (MIT).
 - **Web Speech API** do navegador, para a voz e para a estimativa de pronúncia sem o serviço.
 

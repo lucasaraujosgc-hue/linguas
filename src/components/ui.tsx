@@ -2,7 +2,8 @@
 import type { ReactNode } from 'react';
 import type { Idioma } from '../../shared/pacote.mjs';
 import { mudarAjustes, useAjustes } from '../lib/store';
-import { NOME_IDIOMA, SIGLA_IDIOMA } from '../lib/util';
+import { NOME_IDIOMA } from '../lib/util';
+import { Bandeira } from './Bandeira';
 
 /** Alterna o idioma ativo (inglês / italiano). */
 export function SeletorIdioma() {
@@ -11,7 +12,7 @@ export function SeletorIdioma() {
     <div className="seletor-idioma" role="tablist" aria-label="Idioma">
       {(['en', 'it'] as Idioma[]).map((i) => (
         <button key={i} type="button" role="tab" aria-selected={aj.idiomaAtivo === i} className={`idioma-${i}` + (aj.idiomaAtivo === i ? ' ativo' : '')} onClick={() => mudarAjustes({ idiomaAtivo: i })}>
-          <span className="sigla">{SIGLA_IDIOMA[i]}</span>
+          <Bandeira idioma={i} largura={24} />
           {NOME_IDIOMA[i]}
         </button>
       ))}

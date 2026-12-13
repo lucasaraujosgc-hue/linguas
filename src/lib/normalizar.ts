@@ -109,7 +109,7 @@ export function corrigirTexto(resposta: string, aceitas: string[], idioma: Idiom
   if (acento) return { veredito: 'quase', nota: 0.75, esperado: acento.original, aviso: `Atenção aos acentos: ${acento.original}` };
   if (tolerante) {
     const digit = lista.find((a) => quaseIgual(semAcento(r), semAcento(a.norm)));
-    if (digit) return { veredito: 'quase', nota: 0.75, esperado: digit.original, aviso: `Quase! Confira a grafia: ${digit.original}` };
+    if (digit) return { veredito: 'quase', nota: 0.75, esperado: digit.original, aviso: 'Um errinho de digitação. Confira a grafia abaixo.' };
   }
   // a mais parecida, para mostrar na correção
   let melhor = lista[0];
