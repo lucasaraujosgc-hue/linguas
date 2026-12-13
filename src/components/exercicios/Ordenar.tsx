@@ -59,7 +59,7 @@ export function ExOrdenarView({ ex, idioma, modo, semente, onConcluir }: PropsEx
         </div>
       )}
       {verificado && (
-        <Feedback veredito={certo ? 'certo' : 'errado'} esperado={ex.resposta} explicacao={ex.explicacao} onContinuar={fim}>
+        <Feedback veredito={certo ? 'certo' : 'errado'} esperado={ex.resposta} explicacao={ex.explicacao} idioma={idioma} onContinuar={fim}>
           <Ouvir texto={ex.resposta} idioma={idioma} />
         </Feedback>
       )}

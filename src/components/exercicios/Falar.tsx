@@ -4,6 +4,7 @@ import type { ExPronuncia } from '../../../shared/pacote.mjs';
 import { useStatusServidor } from '../../lib/api';
 import { notaExercicio, type ResultadoPronuncia } from '../../lib/pronuncia';
 import { Ouvir } from '../Ouvir';
+import { TextoFalado } from '../TextoFalado';
 import { metodoPronuncia, Pronunciar } from '../Pronunciar';
 import { resultado, type PropsExercicio } from './tipos';
 
@@ -47,7 +48,7 @@ export function ExPronunciaView({ ex, idioma, modo, origem, onConcluir }: PropsE
       <div className="ex-rotulo">Leia em voz alta</div>
       <div className="cartao-frase">
         <p className="frase-grande" lang={idioma}>
-          {ex.texto}
+          <TextoFalado texto={ex.texto} idioma={idioma} />
         </p>
         <Ouvir texto={ex.texto} idioma={idioma} auto={modo === 'licao'} />
         {ex.traducao && <p className="traducao">{ex.traducao}</p>}

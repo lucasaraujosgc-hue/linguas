@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import type { ExEscuta, ExLeitura, ExMultipla } from '../../../shared/pacote.mjs';
 import { ordemEmbaralhada } from '../../lib/util';
 import { Ouvir } from '../Ouvir';
+import { TextoFalado } from '../TextoFalado';
 import { Feedback } from './Feedback';
 import { resultado, type PropsExercicio } from './tipos';
 
@@ -75,7 +76,9 @@ export function ExEscolha({ ex, idioma, modo, semente, onConcluir }: PropsExerci
     <div className="exercicio">
       <div className="ex-rotulo">{escuta ? 'Ouça e responda' : 'Escolha a opção correta'}</div>
       {audio && <Ouvir texto={audio} idioma={idioma} auto grande={escuta} rotulo="Ouvir" />}
-      <h2 className="ex-enunciado">{pergunta}</h2>
+      <h2 className="ex-enunciado">
+        <TextoFalado texto={pergunta} idioma={idioma} detectar />
+      </h2>
       <Opcoes opcoes={ex.opcoes} ordem={ordem} escolha={escolha} setEscolha={setEscolha} correta={ex.correta} travado={verificado} naoSei={modo === 'teste'} />
       {!verificado && (
         <div className="ex-acoes">
@@ -85,10 +88,13 @@ export function ExEscolha({ ex, idioma, modo, semente, onConcluir }: PropsExerci
         </div>
       )}
       {verificado && (
-        <Feedback veredito={escolha === ex.correta ? 'certo' : 'errado'} esperado={ex.opcoes[ex.correta]} explicacao={ex.explicacao} onContinuar={fim}>
+        <Feedback veredito={escolha === ex.correta ? 'certo' : 'errado'} esperado={ex.opcoes[ex.correta]} explicacao={ex.explicacao} idioma={idioma} onContinuar={fim}>
           {escuta && (
             <p className="small">
-              Áudio: <i>{ex.ouvir}</i>
+              Áudio:{' '}
+              <i>
+                <TextoFalado texto={ex.ouvir} idioma={idioma} />
+              </i>
             </p>
           )}
         </Feedback>
@@ -121,7 +127,9 @@ export function ExLeituraView({ ex, idioma, modo, semente, onConcluir }: PropsEx
     <div className="exercicio">
       <div className="ex-rotulo">Leia e responda</div>
       <div className="leitura-texto">
-        <p lang={idioma}>{ex.texto}</p>
+        <p lang={idioma}>
+          <TextoFalado texto={ex.texto} idioma={idioma} />
+        </p>
         <Ouvir texto={ex.texto} idioma={idioma} />
         {ex.traducao && modo === 'licao' && verificado && (
           <button type="button" className="link" onClick={() => setTraducao((t) => !t)}>
@@ -132,7 +140,9 @@ export function ExLeituraView({ ex, idioma, modo, semente, onConcluir }: PropsEx
       </div>
       {ex.perguntas.map((q, i) => (
         <div key={i} className="pergunta-leitura">
-          <h3>{q.pergunta}</h3>
+          <h3>
+            <TextoFalado texto={q.pergunta} idioma={idioma} detectar />
+          </h3>
           <Opcoes
             opcoes={q.opcoes}
             ordem={ordens[i]}
@@ -153,7 +163,7 @@ export function ExLeituraView({ ex, idioma, modo, semente, onConcluir }: PropsEx
         </div>
       )}
       {verificado && (
-        <Feedback veredito={acertos === ex.perguntas.length ? 'certo' : acertos > 0 ? 'quase' : 'errado'} aviso={`${acertos} de ${ex.perguntas.length} perguntas certas.`} onContinuar={fim} />
+        <Feedback veredito={acertos === ex.perguntas.length ? 'certo' : acertos > 0 ? 'quase' : 'errado'} aviso={`${acertos} de ${ex.perguntas.length} perguntas certas.`} idioma={idioma} onContinuar={fim} />
       )}
     </div>
   );

@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { CartaoSrs } from '../../shared/progresso.mjs';
 import { Ouvir } from '../components/Ouvir';
+import { TextoFalado } from '../components/TextoFalado';
 import { SeletorIdioma, Titulo, useIdioma, Vazio } from '../components/ui';
 import { navigate } from '../lib/router';
 import { revisar, vencido, descreverIntervalo } from '../lib/srs';
@@ -99,7 +100,7 @@ export default function Revisoes() {
       </div>
       <div className="cartao cartao-srs">
         <p className="frase-grande" lang={idioma}>
-          {atual.frente}
+          <TextoFalado texto={atual.frente} idioma={idioma} />
         </p>
         <Ouvir key={atual.id} texto={atual.frente} idioma={idioma} auto />
         {virado ? (
@@ -107,7 +108,9 @@ export default function Revisoes() {
             <p className="traducao">{atual.verso}</p>
             {atual.exemplo && (
               <p className="small">
-                <span lang={idioma}>{atual.exemplo}</span>
+                <span lang={idioma}>
+                  <TextoFalado texto={atual.exemplo} idioma={idioma} />
+                </span>
                 {atual.exemploTraducao && <span className="muted"> · {atual.exemploTraducao}</span>}
               </p>
             )}

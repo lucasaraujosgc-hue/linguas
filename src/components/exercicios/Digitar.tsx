@@ -4,6 +4,7 @@ import type { ExDitado, ExLacuna, ExTraducao } from '../../../shared/pacote.mjs'
 import { corrigirDitado, corrigirTexto, type Correcao, type PalavraDiff } from '../../lib/normalizar';
 import { NOME_IDIOMA } from '../../lib/util';
 import { Ouvir } from '../Ouvir';
+import { TextoFalado } from '../TextoFalado';
 import { Feedback } from './Feedback';
 import { resultado, type PropsExercicio } from './tipos';
 
@@ -36,7 +37,7 @@ export function ExLacunaView({ ex, idioma, modo, onConcluir }: PropsExercicio<Ex
     <form className="exercicio" onSubmit={verificar}>
       <div className="ex-rotulo">Complete a frase</div>
       <p className="frase-lacuna" lang={idioma}>
-        {antes}
+        {antes && <TextoFalado texto={antes} idioma={idioma} />}
         <input
           ref={input}
           className={'input-lacuna' + (corr ? ` ${corr.veredito}` : '')}
@@ -49,7 +50,7 @@ export function ExLacunaView({ ex, idioma, modo, onConcluir }: PropsExercicio<Ex
           spellCheck={false}
           aria-label="Resposta"
         />
-        {depois}
+        {depois && <TextoFalado texto={depois} idioma={idioma} />}
       </p>
       {ex.traducao && <p className="muted small">{ex.traducao}</p>}
       {ex.dica && !corr && (dica ? <p className="dica">{ex.dica}</p> : <button type="button" className="link" onClick={() => setDica(true)}>Ver dica</button>)}
@@ -61,7 +62,7 @@ export function ExLacunaView({ ex, idioma, modo, onConcluir }: PropsExercicio<Ex
         </div>
       )}
       {corr && (
-        <Feedback veredito={corr.veredito} esperado={corr.esperado} aviso={corr.aviso} explicacao={ex.explicacao} onContinuar={() => fim(corr)}>
+        <Feedback idioma={idioma} veredito={corr.veredito} esperado={corr.esperado} aviso={corr.aviso} explicacao={ex.explicacao} onContinuar={() => fim(corr)}>
           <Ouvir texto={ex.frase.replace('___', corr.esperado)} idioma={idioma} />
         </Feedback>
       )}
@@ -89,7 +90,7 @@ export function ExTraducaoView({ ex, idioma, modo, onConcluir }: PropsExercicio<
     <form className="exercicio" onSubmit={verificar}>
       <div className="ex-rotulo">{paraAlvo ? `Traduza para o ${NOME_IDIOMA[idioma].toLowerCase()}` : 'Traduza para o português'}</div>
       <h2 className="ex-enunciado" lang={paraAlvo ? 'pt-BR' : idioma}>
-        {ex.origem}
+        {paraAlvo ? ex.origem : <TextoFalado texto={ex.origem} idioma={idioma} />}
       </h2>
       {!paraAlvo && <Ouvir texto={ex.origem} idioma={idioma} auto />}
       <textarea
@@ -120,7 +121,7 @@ export function ExTraducaoView({ ex, idioma, modo, onConcluir }: PropsExercicio<
         </div>
       )}
       {corr && (
-        <Feedback veredito={corr.veredito} esperado={corr.esperado} aviso={corr.aviso} explicacao={ex.explicacao} onContinuar={() => fim(corr)}>
+        <Feedback idioma={idioma} veredito={corr.veredito} esperado={corr.esperado} aviso={corr.aviso} explicacao={ex.explicacao} onContinuar={() => fim(corr)}>
           {paraAlvo && <Ouvir texto={corr.esperado} idioma={idioma} />}
         </Feedback>
       )}
@@ -185,7 +186,7 @@ export function ExDitadoView({ ex, idioma, modo, onConcluir }: PropsExercicio<Ex
         </div>
       )}
       {corr && (
-        <Feedback veredito={corr.veredito} esperado={corr.veredito === 'certo' ? undefined : ex.texto} aviso={`Você acertou ${Math.round(corr.nota * 100)}% das palavras.`} onContinuar={() => fim(corr)}>
+        <Feedback idioma={idioma} veredito={corr.veredito} esperado={corr.veredito === 'certo' ? undefined : ex.texto} aviso={`Você acertou ${Math.round(corr.nota * 100)}% das palavras.`} onContinuar={() => fim(corr)}>
           <DiffPalavras diff={corr.diff} />
           {ex.traducao && <p className="small muted">{ex.traducao}</p>}
         </Feedback>
